@@ -47,6 +47,9 @@ export const Spacing = {
   six: 64,
 } as const;
 
+// Tablettes : l'interface reste dans une colonne centrée, le fond beige occupe les côtés.
+export const LargeurMax = 640;
+
 // Arrondis des maquettes : 15 (cartes), 18 (panneaux), 20 (pilules et grands blocs).
 export const Radius = {
   sm: 10,

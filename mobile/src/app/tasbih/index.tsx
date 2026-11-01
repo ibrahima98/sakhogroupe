@@ -7,7 +7,7 @@ import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from '
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Icone, estNomIcone, type NomIcone } from '@/components/icone';
-import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
+import { Colors, Fonts, LargeurMax, Radius, Spacing } from '@/constants/theme';
 import { useMaintenant } from '@/lib/prayer';
 import {
   basculerNuit,
@@ -276,6 +276,9 @@ const styles = StyleSheet.create({
 
   voile: { flex: 1, backgroundColor: 'rgba(13, 58, 45, 0.35)' },
   feuille: {
+    width: '100%',
+    maxWidth: LargeurMax,
+    alignSelf: 'center',
     backgroundColor: Colors.background,
     borderTopLeftRadius: Radius.lg,
     borderTopRightRadius: Radius.lg,

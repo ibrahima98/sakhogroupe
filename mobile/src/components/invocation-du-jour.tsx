@@ -3,29 +3,29 @@ import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
 
 import { Icone } from '@/components/icone';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
-import { hadithDuJour } from '@/lib/hadiths';
+import { invocationDuJour } from '@/lib/invocations';
 
-/** Carte mise en avant sur l'accueil : le hadith du jour, à lire et à partager. */
-export function HadithDuJour() {
-  const hadith = hadithDuJour();
+/** Carte mise en avant sur l'accueil : l'invocation du jour, en blanc sur vert (charte), à partager. */
+export function InvocationDuJour() {
+  const invocation = invocationDuJour();
 
   const partager = () =>
-    Share.share({ message: `${hadith.arabe}\n\n« ${hadith.francais} »\n— ${hadith.source}\n\nSAKHO GROUP` }).catch(() => {});
+    Share.share({ message: `${invocation.arabe}\n\n« ${invocation.francais} »\n— ${invocation.source}\n\nSAKHO GROUP` }).catch(() => {});
 
   return (
     <View style={styles.carte}>
       <View style={styles.haut}>
         <View style={styles.etiquette}>
           <Ionicons name="sparkles" size={12} color={Colors.onYellow} />
-          <Text style={styles.etiquetteTexte}>Hadith du jour</Text>
+          <Text style={styles.etiquetteTexte}>Invocation du jour</Text>
         </View>
-        <Pressable onPress={partager} hitSlop={10} accessibilityRole="button" accessibilityLabel="Partager le hadith">
+        <Pressable onPress={partager} hitSlop={10} accessibilityRole="button" accessibilityLabel="Partager l’invocation">
           <Icone nom="partager" taille={20} couleur={Colors.yellow} />
         </Pressable>
       </View>
-      <Text style={styles.arabe}>{hadith.arabe}</Text>
-      <Text style={styles.francais}>« {hadith.francais} »</Text>
-      <Text style={styles.source}>{hadith.source}</Text>
+      <Text style={styles.arabe}>{invocation.arabe}</Text>
+      <Text style={styles.francais}>« {invocation.francais} »</Text>
+      <Text style={styles.source}>{invocation.source}</Text>
     </View>
   );
 }

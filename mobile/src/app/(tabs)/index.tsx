@@ -2,8 +2,8 @@ import { router } from 'expo-router';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { HadithDuJour } from '@/components/hadith-du-jour';
 import { Icone } from '@/components/icone';
+import { InvocationDuJour } from '@/components/invocation-du-jour';
 import { FeuilleSable } from '@/components/feuille-sable';
 import { Mosquee } from '@/components/illustrations';
 import { BandeauErreur } from '@/components/liste-publications';
@@ -15,30 +15,6 @@ import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { formatDuree, formatHeure, prochainePriere, useMaintenant } from '@/lib/prayer';
 import { usePreferences } from '@/lib/preferences';
 import { usePublications } from '@/lib/publications';
-
-// Invocations tirées du Coran (traduction à valider avec le client).
-const INVOCATIONS = [
-  {
-    arabe: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
-    francais: 'Seigneur, accorde-nous belle part ici-bas et belle part dans l’au-delà, et protège-nous du châtiment du Feu.',
-    source: 'Al-Baqara, 2:201',
-  },
-  {
-    arabe: 'رَبِّ زِدْنِي عِلْمًا',
-    francais: 'Seigneur, accrois mes connaissances.',
-    source: 'Ta-Ha, 20:114',
-  },
-  {
-    arabe: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',
-    francais: 'Allah nous suffit ; Il est notre meilleur garant.',
-    source: 'Al-Imran, 3:173',
-  },
-];
-
-function invocationDuJour(date: Date) {
-  const jour = Math.floor(date.getTime() / 86_400_000);
-  return INVOCATIONS[jour % INVOCATIONS.length];
-}
 
 /** Bloc prière de la maquette : lieu, date, prochaine prière et mosquée sur le fond beige. */
 function PrayerBanner() {
@@ -83,18 +59,6 @@ function EnTete() {
         accessibilityLabel="Notifications">
         <Icone nom="notifications" taille={22} />
       </Pressable>
-    </View>
-  );
-}
-
-function Invocation() {
-  const inv = invocationDuJour(new Date());
-  return (
-    <View style={styles.invocation}>
-      <Text style={styles.invTitre}>Invocation du jour</Text>
-      <Text style={styles.arabe}>{inv.arabe}</Text>
-      <Text style={styles.invFr}>{inv.francais}</Text>
-      <Text style={styles.invSource}>{inv.source}</Text>
     </View>
   );
 }
@@ -147,17 +111,13 @@ export default function AccueilScreen() {
           <View style={styles.bloc}>
             <Text style={styles.sectionTitre}>Toutes les fonctionnalités</Text>
             <Raccourcis />
-            <HadithDuJour />
+            <InvocationDuJour />
             {erreur && <BandeauErreur erreur={erreur} depuisCache={depuisCache} onReessayer={actualiser} />}
           </View>
 
           {sections.map((section) => (
             <SectionCarrousel key={section.titre} {...section} chargement={chargement} onOuvrir={ouvrir} />
           ))}
-
-          <View style={styles.bloc}>
-            <Invocation />
-          </View>
         </FeuilleSable>
       </ScrollView>
       {visionneuse}
@@ -207,16 +167,4 @@ const styles = StyleSheet.create({
   priereHeure: { fontFamily: Fonts.extrabold, fontSize: 32, lineHeight: 42, color: Colors.emerald },
   priereLabel: { fontFamily: Fonts.bold, fontSize: 15, color: Colors.textSecondary },
   priereReste: { fontFamily: Fonts.regular, fontSize: 15, color: Colors.textSecondary },
-
-  // Charte : texte arabe des invocations en blanc sur fond vert.
-  invocation: {
-    backgroundColor: Colors.emerald,
-    borderRadius: Radius.lg,
-    padding: Spacing.three,
-    gap: Spacing.two,
-  },
-  arabe: { fontFamily: Fonts.arabic, fontSize: 22, lineHeight: 40, color: Colors.card, textAlign: 'right', writingDirection: 'rtl' },
-  invTitre: { fontFamily: Fonts.semibold, fontSize: 15, color: Colors.card },
-  invFr: { fontFamily: Fonts.regular, fontSize: 14, lineHeight: 20, color: Colors.sand },
-  invSource: { fontFamily: Fonts.semibold, fontSize: 12, color: Colors.yellow },
 });

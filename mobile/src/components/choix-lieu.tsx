@@ -4,7 +4,7 @@ import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text } fro
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Icone } from '@/components/icone';
-import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
+import { Colors, Fonts, LargeurMax, Radius, Spacing } from '@/constants/theme';
 import { lieuActuel } from '@/lib/localisation';
 import { VILLES } from '@/lib/prayer';
 import { modifierPreferences, usePreferences } from '@/lib/preferences';
@@ -94,6 +94,9 @@ const styles = StyleSheet.create({
   pastilleTexte: { fontFamily: Fonts.medium, fontSize: 13, color: Colors.text, flexShrink: 1 },
   voile: { flex: 1, backgroundColor: 'rgba(13, 58, 45, 0.35)' },
   feuille: {
+    width: '100%',
+    maxWidth: LargeurMax,
+    alignSelf: 'center',
     backgroundColor: Colors.background,
     borderTopLeftRadius: Radius.lg,
     borderTopRightRadius: Radius.lg,
