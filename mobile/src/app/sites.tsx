@@ -1,7 +1,6 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { FicheSiteCarte } from '@/components/fiche-site';
 import { ListePublications } from '@/components/liste-publications';
@@ -26,10 +25,11 @@ export default function SitesScreen() {
     <ListePublications
       etat={etat}
       vide="Ce site ne publie pas encore d’articles ni de vidéos."
+      titreFeuille="Dernières publications"
       entete={
         <View style={styles.entete}>
-          {/* Les 5 sites restent visibles d'un coup d'œil (pas de défilement horizontal). */}
-          <View style={styles.puces}>
+          {/* Référence : une rangée défilante ; la suivante dépasse pour inviter à faire glisser. */}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.puces} style={styles.rangee}>
             {SITES.map((s) => {
               const actif = s.slug === slug;
               return (
@@ -39,16 +39,13 @@ export default function SitesScreen() {
                   style={[styles.puce, actif && styles.puceActive]}
                   accessibilityRole="tab"
                   accessibilityState={{ selected: actif }}>
-                  <Ionicons name={s.icon} size={15} color={actif ? Colors.onYellow : Colors.emerald} />
                   <Text style={[styles.puceTexte, actif && { color: Colors.onYellow, fontFamily: Fonts.bold }]}>{s.nom}</Text>
                 </Pressable>
               );
             })}
-          </View>
+          </ScrollView>
 
           <FicheSiteCarte site={site} fiche={fiche} />
-
-          <Text style={styles.titre}>Dernières publications</Text>
         </View>
       }
     />
@@ -57,11 +54,10 @@ export default function SitesScreen() {
 
 const styles = StyleSheet.create({
   entete: { gap: Spacing.three },
-  puces: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  // La rangée va d'un bord à l'autre de l'écran.
+  rangee: { marginHorizontal: -(Spacing.three + 6) },
+  puces: { gap: Spacing.two, paddingHorizontal: Spacing.three + 6 },
   puce: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.one + 2,
     backgroundColor: Colors.sand,
     borderRadius: Radius.pill,
     paddingHorizontal: Spacing.three,
@@ -69,6 +65,5 @@ const styles = StyleSheet.create({
   },
   // Pastille active en jaune, comme la maquette « Nos sites ».
   puceActive: { backgroundColor: Colors.yellow },
-  puceTexte: { fontFamily: Fonts.medium, fontSize: 13, color: Colors.emerald },
-  titre: { fontFamily: Fonts.semibold, fontSize: 16, color: Colors.text },
+  puceTexte: { fontFamily: Fonts.medium, fontSize: 14, color: Colors.emerald },
 });

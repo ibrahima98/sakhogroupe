@@ -94,7 +94,8 @@ export default function PrieresScreen() {
                   <Switch
                     value={rappels[nom]}
                     onValueChange={(v) => basculer(nom, v)}
-                    trackColor={{ true: actif ? Colors.emerald : Colors.yellow, false: Colors.border }}
+                    // Référence : jaune, brun foncé sur la ligne jaune, vert-gris quand le rappel est coupé.
+                    trackColor={{ true: actif ? Colors.onYellow : Colors.yellow, false: '#4E6B60' }}
                     thumbColor={Colors.card}
                     accessibilityLabel={`Rappel ${nom}`}
                   />
@@ -126,54 +127,60 @@ export default function PrieresScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.background, overflow: 'hidden' },
-  contenu: { padding: Spacing.three, gap: Spacing.three, paddingBottom: Spacing.five },
+  contenu: { paddingHorizontal: Spacing.three + 6, paddingTop: Spacing.three, gap: Spacing.three, paddingBottom: Spacing.five },
   entete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  titrePage: { fontFamily: Fonts.bold, fontSize: 20, color: Colors.text },
+  titrePage: { fontFamily: Fonts.bold, fontSize: 24, color: Colors.emerald },
 
+  // Carte blanche ombrée aux grands arrondis, comme la référence.
   carte: {
     backgroundColor: Colors.card,
-    borderRadius: Radius.lg,
+    borderRadius: 30,
     padding: Spacing.three,
     gap: Spacing.one,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.border,
+    shadowColor: Colors.emerald,
+    shadowOpacity: 0.12,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 6,
   },
-  titreCarte: { fontFamily: Fonts.semibold, fontSize: 18, color: Colors.text, marginTop: Spacing.two },
-  date: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary, textTransform: 'capitalize' },
-  cases: { flexDirection: 'row', gap: Spacing.one + 2, marginTop: Spacing.two },
+  titreCarte: { fontFamily: Fonts.bold, fontSize: 21, color: Colors.emerald, marginTop: Spacing.two },
+  date: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.text, textTransform: 'capitalize' },
+  cases: { alignSelf: 'stretch', flexDirection: 'row', gap: Spacing.one + 2, marginTop: Spacing.two },
   case: {
     flex: 1,
     alignItems: 'center',
     gap: 3,
-    paddingVertical: Spacing.two,
-    borderRadius: Radius.sm,
+    paddingVertical: Spacing.two + 2,
+    borderRadius: Radius.md,
     borderWidth: 1,
     borderColor: Colors.border,
   },
-  caseActive: { borderColor: Colors.yellow, borderWidth: 2, backgroundColor: '#FFF8E6' },
-  caseHeure: { fontFamily: Fonts.semibold, fontSize: 11, color: Colors.text },
-  caseNom: { fontFamily: Fonts.semibold, fontSize: 10, color: Colors.text },
+  caseActive: { borderColor: Colors.yellow, borderWidth: 1.5 },
+  caseHeure: { fontFamily: Fonts.bold, fontSize: 11, color: Colors.emerald },
+  caseNom: { fontFamily: Fonts.bold, fontSize: 10, color: Colors.emerald },
 
   prochaine: { alignItems: 'center' },
-  prochaineLabel: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary },
-  prochaineHeure: { fontFamily: Fonts.extrabold, fontSize: 40, lineHeight: 50, color: Colors.emerald },
+  prochaineLabel: { fontFamily: Fonts.regular, fontSize: 14, color: Colors.textSecondary },
+  prochaineHeure: { fontFamily: Fonts.extrabold, fontSize: 48, lineHeight: 58, color: Colors.emerald },
 
   ligne: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.three,
     backgroundColor: Colors.card,
-    borderRadius: Radius.md,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two + 2,
+    borderRadius: 22,
+    paddingHorizontal: Spacing.three + 4,
+    height: 50,
     borderWidth: 1,
     borderColor: Colors.border,
   },
   ligneActive: { backgroundColor: Colors.yellow, borderColor: Colors.yellow },
-  arabe: { fontFamily: Fonts.arabic, fontSize: 16, color: Colors.text, width: 52, textAlign: 'right' },
-  ligneNom: { flex: 1, fontFamily: Fonts.semibold, fontSize: 15, color: Colors.text },
-  ligneHeure: { fontFamily: Fonts.semibold, fontSize: 15, color: Colors.text },
+  arabe: { fontFamily: Fonts.arabic, fontSize: 18, color: Colors.text, width: 56, textAlign: 'right' },
+  ligneNom: { flex: 1, fontFamily: Fonts.bold, fontSize: 15, color: Colors.text },
+  ligneHeure: { fontFamily: Fonts.bold, fontSize: 16, color: Colors.text },
   note: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary, textAlign: 'center' },
 
   methode: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },

@@ -27,7 +27,7 @@ export function EnTetePage({ navigation, options, route, back }: NativeStackHead
           style={({ pressed }) => [styles.retour, pressed && { opacity: 0.6 }]}
           accessibilityRole="button"
           accessibilityLabel="Retour">
-          <Icone nom="retour" taille={24} couleur={couleur} />
+          <Icone nom="retour" taille={26} couleur={couleur} />
         </Pressable>
       )}
       <Text style={[styles.titre, { color: couleur }]} numberOfLines={1} accessibilityRole="header">
@@ -47,5 +47,5 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   retour: { marginLeft: -Spacing.one },
-  titre: { flex: 1, fontFamily: Fonts.bold, fontSize: 20 },
+  titre: { flex: 1, fontFamily: Fonts.bold, fontSize: 24 },
 });

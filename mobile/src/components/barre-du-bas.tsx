@@ -42,7 +42,7 @@ export function BarreDuBas({ state, descriptors, emitter, navigateToTab, insets 
             accessibilityState={{ selected: actif }}
             accessibilityLabel={titre}>
             <View style={[styles.contenu, actif && styles.pilule]}>
-              <Icone nom={icone} taille={22} couleur={actif ? Colors.yellow : Colors.textSecondary} />
+              <Icone nom={icone} taille={24} couleur={actif ? Colors.yellow : Colors.textSecondary} />
               {actif && <Text style={styles.texte}>{titre}</Text>}
             </View>
           </Pressable>
@@ -55,14 +55,16 @@ export function BarreDuBas({ state, descriptors, emitter, navigateToTab, insets 
 const styles = StyleSheet.create({
   barre: {
     flexDirection: 'row',
+    justifyContent: 'space-around',
     backgroundColor: Colors.card,
     paddingTop: Spacing.two + 2,
     paddingHorizontal: Spacing.two,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: Colors.border,
   },
-  onglet: { flex: 1, alignItems: 'center' },
-  contenu: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one + 2, height: 40, paddingHorizontal: Spacing.three },
-  pilule: { backgroundColor: Colors.emerald, borderRadius: 20 },
-  texte: { fontFamily: Fonts.semibold, fontSize: 13, color: Colors.card },
+  onglet: { alignItems: 'center' },
+  contenu: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, height: 42, paddingHorizontal: Spacing.three + 2 },
+  pilule: { backgroundColor: Colors.emerald, borderRadius: 21 },
+  // Référence : nom de l'onglet actif en jaune et en gras, comme son icône.
+  texte: { fontFamily: Fonts.bold, fontSize: 14, color: Colors.yellow },
 });

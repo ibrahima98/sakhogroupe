@@ -23,10 +23,10 @@ export function Logo() {
 }
 
 const styles = StyleSheet.create({
-  logo: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 2 },
+  logo: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
   tuile: {
-    width: 46,
-    height: 46,
+    width: 56,
+    height: 56,
     borderRadius: Radius.sm,
     backgroundColor: Colors.card,
     borderWidth: 1,
@@ -34,8 +34,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  // Symbole de 32 px de haut : taille minimale à l'écran fixée par la charte.
-  symbole: { width: 30, height: 34 },
-  nom: { fontFamily: Fonts.bold, fontSize: 18, letterSpacing: 1, color: Colors.emerald },
-  sous: { fontFamily: Fonts.regular, fontSize: 9.5, letterSpacing: 2.4, color: Colors.textSecondary, marginTop: -3 },
+  // Au-dessus de 32 px de haut : taille minimale du symbole à l'écran (charte).
+  symbole: { width: 38, height: 44 },
+  nom: { fontFamily: Fonts.bold, fontSize: 20, letterSpacing: 2, color: Colors.emerald },
+  sous: { fontFamily: Fonts.regular, fontSize: 10, letterSpacing: 3.5, color: Colors.textSecondary },
 });

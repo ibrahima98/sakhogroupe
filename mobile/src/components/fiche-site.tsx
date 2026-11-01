@@ -1,5 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import * as WebBrowser from 'expo-web-browser';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -35,57 +33,63 @@ function Action({
   );
 }
 
-/** Présentation d'un site : image, titre, description et contacts lus sur sa page d'accueil. */
+/**
+ * Site sélectionné, comme la référence : nom et « Ouvrir le site » sur une rangée, puis
+ * la description et les contacts lus sur la page d'accueil du site.
+ */
 export function FicheSiteCarte({ site, fiche }: Props) {
   const telephone = fiche?.telephone;
   const email = fiche?.email;
   return (
-    <View style={styles.carte}>
-      <View style={styles.visuel}>
-        {fiche?.image ? (
-          <Image source={fiche.image} style={StyleSheet.absoluteFill} contentFit="contain" transition={200} />
-        ) : (
-          <Ionicons name={site.icon} size={40} color={Colors.emerald} />
-        )}
+    <View style={styles.fiche}>
+      <View style={styles.rangee}>
+        <View style={styles.identite}>
+          <Text style={styles.selection}>Site sélectionné</Text>
+          <Text style={styles.nom} numberOfLines={1}>
+            {site.nom}
+          </Text>
+        </View>
+        <Pressable
+          onPress={() => WebBrowser.openBrowserAsync(site.url)}
+          style={({ pressed }) => [styles.ouvrir, pressed && styles.presse]}
+          accessibilityRole="link">
+          <Text style={styles.ouvrirTexte}>Ouvrir le site</Text>
+        </Pressable>
       </View>
-      <View style={styles.corps}>
-        <Text style={styles.nom}>{fiche?.titre ?? site.nom}</Text>
-        <Text style={styles.domaine}>{site.nom}</Text>
-        <Text style={styles.description} numberOfLines={4}>
-          {fiche?.description ?? site.description}
-        </Text>
+      <Text style={styles.description} numberOfLines={3}>
+        {fiche?.description ?? site.description}
+      </Text>
+      {(telephone || email) && (
         <View style={styles.actions}>
-          <Action icon="ouvrir_lien" label="Ouvrir le site" principal onPress={() => WebBrowser.openBrowserAsync(site.url)} />
           {telephone && (
             <Action
               icon="appeler"
-              label="Appeler"
+              label={telephone}
               onPress={() => Linking.openURL(`tel:${telephone.replace(/[^\d+]/g, '')}`)}
             />
           )}
           {email && <Action icon="email" label="E-mail" onPress={() => Linking.openURL(`mailto:${email}`)} />}
         </View>
-        {(telephone || email) && (
-          <Text style={styles.contacts}>{[telephone, email].filter(Boolean).join(' · ')}</Text>
-        )}
-      </View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  carte: { backgroundColor: Colors.card, borderRadius: Radius.lg, overflow: 'hidden' },
-  visuel: {
-    height: 140,
-    backgroundColor: Colors.sand,
-    alignItems: 'center',
-    justifyContent: 'center',
+  fiche: { gap: Spacing.two },
+  rangee: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
+  identite: { flex: 1 },
+  selection: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.text },
+  nom: { fontFamily: Fonts.bold, fontSize: 18, color: Colors.text },
+  ouvrir: {
+    backgroundColor: Colors.yellow,
+    borderRadius: Radius.pill,
+    paddingHorizontal: Spacing.three + 4,
+    paddingVertical: Spacing.two + 4,
   },
-  corps: { padding: Spacing.three, gap: Spacing.one },
-  nom: { fontFamily: Fonts.semibold, fontSize: 18, color: Colors.text },
-  domaine: { fontFamily: Fonts.semibold, fontSize: 11, color: Colors.gold },
-  description: { fontFamily: Fonts.regular, fontSize: 14, lineHeight: 21, color: Colors.textSecondary, marginTop: 2 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.two },
+  ouvrirTexte: { fontFamily: Fonts.bold, fontSize: 13, color: Colors.onYellow },
+  description: { fontFamily: Fonts.regular, fontSize: 13, lineHeight: 19, color: Colors.textSecondary },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   action: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -98,5 +102,4 @@ const styles = StyleSheet.create({
   actionPrincipale: { backgroundColor: Colors.yellow },
   presse: { opacity: 0.8, transform: [{ scale: 0.97 }] },
   actionTexte: { fontFamily: Fonts.semibold, fontSize: 13, color: Colors.emerald },
-  contacts: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary, marginTop: Spacing.one },
 });

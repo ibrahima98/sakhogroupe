@@ -4,7 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { HadithDuJour } from '@/components/hadith-du-jour';
 import { Icone } from '@/components/icone';
-import { Mosquee, Rosace } from '@/components/illustrations';
+import { FeuilleSable } from '@/components/feuille-sable';
+import { Mosquee } from '@/components/illustrations';
 import { BandeauErreur } from '@/components/liste-publications';
 import { Logo } from '@/components/logo';
 import { useOuvrirPublication } from '@/components/ouvrir-publication';
@@ -64,8 +65,8 @@ function PrayerBanner() {
           <Text style={styles.dateSemaine}>{semaine}</Text>
         </View>
       </View>
-      <Text style={styles.priereLabel}>Prochaine prière · {nom}</Text>
       <Text style={styles.priereHeure}>{formatHeure(heure)}</Text>
+      <Text style={styles.priereLabel}>Prochaine prière · {nom}</Text>
       <Text style={styles.priereReste}>Temps restant {formatDuree(heure.getTime() - maintenant.getTime())}</Text>
     </Pressable>
   );
@@ -80,7 +81,7 @@ function EnTete() {
         style={styles.cloche}
         accessibilityRole="button"
         accessibilityLabel="Notifications">
-        <Icone nom="notifications" taille={20} />
+        <Icone nom="notifications" taille={22} />
       </Pressable>
     </View>
   );
@@ -133,25 +134,31 @@ export default function AccueilScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <Rosace />
       <ScrollView
         contentContainerStyle={styles.contenu}
         refreshControl={<RefreshControl refreshing={chargement && publications.length > 0} onRefresh={actualiser} />}>
         <View style={styles.haut}>
           <EnTete />
           <PrayerBanner />
-          <Raccourcis />
-          <HadithDuJour />
-          {erreur && <BandeauErreur erreur={erreur} depuisCache={depuisCache} onReessayer={actualiser} />}
         </View>
 
-        {sections.map((section) => (
-          <SectionCarrousel key={section.titre} {...section} chargement={chargement} onOuvrir={ouvrir} />
-        ))}
+        {/* Référence : tout le bas de l'accueil sur la feuille sable. */}
+        <FeuilleSable>
+          <View style={styles.bloc}>
+            <Text style={styles.sectionTitre}>Toutes les fonctionnalités</Text>
+            <Raccourcis />
+            <HadithDuJour />
+            {erreur && <BandeauErreur erreur={erreur} depuisCache={depuisCache} onReessayer={actualiser} />}
+          </View>
 
-        <View style={styles.bas}>
-          <Invocation />
-        </View>
+          {sections.map((section) => (
+            <SectionCarrousel key={section.titre} {...section} chargement={chargement} onOuvrir={ouvrir} />
+          ))}
+
+          <View style={styles.bloc}>
+            <Invocation />
+          </View>
+        </FeuilleSable>
       </ScrollView>
       {visionneuse}
     </SafeAreaView>
@@ -159,17 +166,16 @@ export default function AccueilScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background, overflow: 'hidden' },
-  // Les carrousels vont d'un bord à l'autre ; le reste garde la marge de 16.
-  contenu: { paddingTop: Spacing.three, paddingBottom: Spacing.five, gap: Spacing.four },
-  haut: { gap: Spacing.three, paddingHorizontal: Spacing.three },
-  bas: { paddingHorizontal: Spacing.three },
-  sectionTitre: { fontFamily: Fonts.semibold, fontSize: 16, color: Colors.text },
+  safe: { flex: 1, backgroundColor: Colors.background },
+  contenu: { flexGrow: 1, paddingTop: Spacing.two },
+  haut: { gap: Spacing.three, paddingHorizontal: Spacing.three + 6 },
+  bloc: { gap: Spacing.three, paddingHorizontal: Spacing.three + 6 },
+  sectionTitre: { fontFamily: Fonts.bold, fontSize: 20, color: Colors.emerald },
 
   enTete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   cloche: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     borderRadius: Radius.pill,
     backgroundColor: Colors.card,
     borderWidth: 1,
@@ -177,29 +183,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  priere: { minHeight: 190, paddingTop: Spacing.one, gap: 2 },
-  mosquee: { position: 'absolute', right: -Spacing.three, bottom: -Spacing.two },
-  priereHaut: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: Spacing.three },
+  priere: { minHeight: 200, gap: Spacing.one },
+  // La mosquée repose sur le bord de la feuille sable, comme dans la référence.
+  mosquee: { position: 'absolute', right: -Spacing.three - 6, bottom: 0 },
+  priereHaut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Spacing.two },
   lieu: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.one + 2,
-    maxWidth: '58%',
+    gap: Spacing.two + 2,
+    width: '62%',
+    height: 48,
     backgroundColor: Colors.card,
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: Radius.md,
     paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two + 2,
   },
-  lieuTexte: { fontFamily: Fonts.medium, fontSize: 13, color: Colors.text, flexShrink: 1 },
-  date: { alignItems: 'flex-end' },
-  dateJour: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary },
+  lieuTexte: { fontFamily: Fonts.regular, fontSize: 15, color: Colors.text, flexShrink: 1 },
+  date: { alignItems: 'flex-start' },
+  dateJour: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.text },
   dateSemaine: { fontFamily: Fonts.bold, fontSize: 13, color: Colors.text, textTransform: 'capitalize' },
-  priereLabel: { fontFamily: Fonts.semibold, fontSize: 13, color: Colors.gold },
   // ExtraBold 800 réservé à l'heure de prière (charte, typographie).
-  priereHeure: { fontFamily: Fonts.extrabold, fontSize: 40, lineHeight: 50, color: Colors.emerald },
-  priereReste: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary },
+  priereHeure: { fontFamily: Fonts.extrabold, fontSize: 32, lineHeight: 42, color: Colors.emerald },
+  priereLabel: { fontFamily: Fonts.bold, fontSize: 15, color: Colors.textSecondary },
+  priereReste: { fontFamily: Fonts.regular, fontSize: 15, color: Colors.textSecondary },
 
   // Charte : texte arabe des invocations en blanc sur fond vert.
   invocation: {

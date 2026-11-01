@@ -14,21 +14,19 @@ type Fonctionnalite = {
   fond: string; // tuile
 };
 
-// Règle de la charte : jaune dans les pastilles vertes, vert foncé sur le jaune et sur le sable.
+// Référence : pastilles vert foncé à icône jaune (charte : jaune dans les pastilles vertes).
 const VERT = { couleur: Colors.yellow, fond: Colors.emerald };
-const JAUNE = { couleur: Colors.emerald, fond: Colors.yellow };
-const SABLE = { couleur: Colors.emerald, fond: Colors.sand };
 
 // Toutes les fonctionnalités ; les 3 premières sont affichées sur l'accueil.
 const FONCTIONNALITES: Fonctionnalite[] = [
   { label: 'Sites', icon: 'sites', href: '/sites', ...VERT },
-  { label: 'Tasbih', icon: 'tasbih', href: '/tasbih', ...JAUNE },
-  { label: 'Voyage', icon: 'voyage', href: '/voyage', ...SABLE },
+  { label: 'Tasbih', icon: 'tasbih', href: '/tasbih', ...VERT },
+  { label: 'Voyage', icon: 'voyage', href: '/voyage', ...VERT },
   { label: 'Coran', icon: 'coran', href: '/coran', ...VERT },
-  { label: 'Prières', icon: 'heures_priere', href: '/prieres', ...JAUNE },
-  { label: 'Livres', icon: 'livres', href: '/livres', ...SABLE },
+  { label: 'Prières', icon: 'heures_priere', href: '/prieres', ...VERT },
+  { label: 'Livres', icon: 'livres', href: '/livres', ...VERT },
   { label: 'Cours', icon: 'video', href: '/livres?onglet=cours', ...VERT },
-  { label: 'Rappels', icon: 'notifications', href: '/reglages/notifications', ...JAUNE },
+  { label: 'Rappels', icon: 'notifications', href: '/reglages/notifications', ...VERT },
 ];
 
 const NB_VISIBLES = 3;
@@ -71,7 +69,7 @@ export function Raccourcis() {
         {FONCTIONNALITES.slice(0, NB_VISIBLES).map((f) => (
           <Tuile key={f.label} {...f} onPress={() => aller(f.href)} />
         ))}
-        <Tuile label="Plus" icon="plus" couleur={Colors.yellow} fond={Colors.emerald} onPress={() => setOuvert(true)} />
+        <Tuile label="Plus" icon="plus" couleur={Colors.emerald} fond={Colors.yellow} onPress={() => setOuvert(true)} />
       </View>
 
       <Modal visible={ouvert} transparent animationType="slide" onRequestClose={() => setOuvert(false)}>
@@ -100,7 +98,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  label: { fontFamily: Fonts.medium, fontSize: 12, color: Colors.text },
+  label: { fontFamily: Fonts.bold, fontSize: 12, color: Colors.emerald },
 
   voile: { flex: 1, backgroundColor: 'rgba(13, 58, 45, 0.35)' },
   feuille: {

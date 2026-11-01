@@ -66,6 +66,7 @@ export default function RootLayout() {
         <Stack.Screen name="tasbih/historique" options={{ title: 'Historique' }} />
         <Stack.Screen name="livres" options={{ title: 'Livres et cours' }} />
         <Stack.Screen name="voyage" options={{ title: 'Voyage' }} />
+        <Stack.Screen name="reglages/index" options={{ title: 'Préférences' }} />
         <Stack.Screen name="reglages/langue" options={{ title: 'Langue' }} />
         <Stack.Screen name="reglages/methode-priere" options={{ title: 'Méthode de prière' }} />
         <Stack.Screen name="reglages/notifications" options={{ title: 'Notifications' }} />
