@@ -13,7 +13,7 @@ export const Colors = {
   card: '#FFFFFF', // cartes et tuiles
 
   // Teintes des maquettes
-  text: '#0D3A2D', // titres et texte principal
+  text: '#1D2A26', // encre (texte), charte p. 08
   textSecondary: '#6E7B75', // texte secondaire, icônes inactives
   gold: '#B7791F', // petits titres et accents (« Site sélectionné », sources…)
   goldCounter: '#C98A00', // grand compteur du tasbih

@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-nat
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ChoixLieu } from '@/components/choix-lieu';
+import { Icone } from '@/components/icone';
 import { Rosace } from '@/components/illustrations';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import {
@@ -51,7 +52,7 @@ export default function PrieresScreen() {
         <View style={styles.entete}>
           <Text style={styles.titrePage}>Heures de prière</Text>
           <Pressable onPress={() => router.push('/reglages/notifications')} hitSlop={10} accessibilityLabel="Notifications">
-            <Ionicons name="notifications-outline" size={22} color={Colors.emerald} />
+            <Icone nom="notifications" taille={22} />
           </Pressable>
         </View>
 
@@ -156,7 +157,7 @@ const styles = StyleSheet.create({
 
   prochaine: { alignItems: 'center' },
   prochaineLabel: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary },
-  prochaineHeure: { fontFamily: Fonts.bold, fontSize: 40, lineHeight: 48, color: Colors.emerald },
+  prochaineHeure: { fontFamily: Fonts.extrabold, fontSize: 40, lineHeight: 50, color: Colors.emerald },
 
   ligne: {
     flexDirection: 'row',

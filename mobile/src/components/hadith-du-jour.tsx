@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
 
+import { Icone } from '@/components/icone';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { hadithDuJour } from '@/lib/hadiths';
 
@@ -19,7 +20,7 @@ export function HadithDuJour() {
           <Text style={styles.etiquetteTexte}>Hadith du jour</Text>
         </View>
         <Pressable onPress={partager} hitSlop={10} accessibilityRole="button" accessibilityLabel="Partager le hadith">
-          <Ionicons name="share-outline" size={20} color={Colors.sand} />
+          <Icone nom="partager" taille={20} couleur={Colors.yellow} />
         </Pressable>
       </View>
       <Text style={styles.arabe}>{hadith.arabe}</Text>

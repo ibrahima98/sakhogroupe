@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import * as WebBrowser from 'expo-web-browser';
-import type { ComponentProps } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Icone, type NomIcone } from '@/components/icone';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import type { FicheSite, SiteInfo } from '@/lib/sites';
 
@@ -19,7 +19,7 @@ function Action({
   principal,
   onPress,
 }: {
-  icon: ComponentProps<typeof Ionicons>['name'];
+  icon: NomIcone;
   label: string;
   principal?: boolean;
   onPress: () => void;
@@ -29,7 +29,7 @@ function Action({
       onPress={onPress}
       style={({ pressed }) => [styles.action, principal && styles.actionPrincipale, pressed && styles.presse]}
       accessibilityRole="button">
-      <Ionicons name={icon} size={16} color={principal ? Colors.onYellow : Colors.emerald} />
+      <Icone nom={icon} taille={16} couleur={principal ? Colors.onYellow : Colors.emerald} />
       <Text style={[styles.actionTexte, principal && { color: Colors.onYellow }]}>{label}</Text>
     </Pressable>
   );
@@ -55,15 +55,15 @@ export function FicheSiteCarte({ site, fiche }: Props) {
           {fiche?.description ?? site.description}
         </Text>
         <View style={styles.actions}>
-          <Action icon="open-outline" label="Ouvrir le site" principal onPress={() => WebBrowser.openBrowserAsync(site.url)} />
+          <Action icon="ouvrir_lien" label="Ouvrir le site" principal onPress={() => WebBrowser.openBrowserAsync(site.url)} />
           {telephone && (
             <Action
-              icon="call-outline"
+              icon="appeler"
               label="Appeler"
               onPress={() => Linking.openURL(`tel:${telephone.replace(/[^\d+]/g, '')}`)}
             />
           )}
-          {email && <Action icon="mail-outline" label="E-mail" onPress={() => Linking.openURL(`mailto:${email}`)} />}
+          {email && <Action icon="email" label="E-mail" onPress={() => Linking.openURL(`mailto:${email}`)} />}
         </View>
         {(telephone || email) && (
           <Text style={styles.contacts}>{[telephone, email].filter(Boolean).join(' · ')}</Text>

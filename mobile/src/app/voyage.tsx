@@ -1,7 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Icone } from '@/components/icone';
 import { ListePublications } from '@/components/liste-publications';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { usePublications } from '@/lib/publications';
@@ -23,7 +23,7 @@ export default function VoyageScreen() {
             Forfaits avec vols, hébergement, visas, transport entre Médine et La Mecque et accompagnement.
           </Text>
           <Pressable style={styles.bouton} onPress={() => WebBrowser.openBrowserAsync(AGENCE)}>
-            <Ionicons name="chatbubble-ellipses-outline" size={16} color={Colors.onYellow} />
+            <Icone nom="whatsapp" taille={16} couleur={Colors.onYellow} />
             <Text style={styles.boutonTexte}>Demander des infos</Text>
           </Pressable>
         </View>

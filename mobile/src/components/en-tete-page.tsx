@@ -1,8 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackHeaderProps } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Icone } from '@/components/icone';
 import { Rosace } from '@/components/illustrations';
 import { Colors, Fonts, Spacing } from '@/constants/theme';
 
@@ -27,7 +27,7 @@ export function EnTetePage({ navigation, options, route, back }: NativeStackHead
           style={({ pressed }) => [styles.retour, pressed && { opacity: 0.6 }]}
           accessibilityRole="button"
           accessibilityLabel="Retour">
-          <Ionicons name="chevron-back" size={24} color={couleur} />
+          <Icone nom="retour" taille={24} couleur={couleur} />
         </Pressable>
       )}
       <Text style={[styles.titre, { color: couleur }]} numberOfLines={1} accessibilityRole="header">

@@ -1,15 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, type Href } from 'expo-router';
-import type { ComponentProps } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
+import { Icone, type NomIcone } from '@/components/icone';
 import { PublicationCard, PublicationCardSkeleton } from '@/components/publication-card';
 import { Colors, Fonts, Spacing } from '@/constants/theme';
 import type { Publication } from '@/lib/publications';
 
 type Props = {
   titre: string;
-  icon: ComponentProps<typeof Ionicons>['name'];
+  icon: NomIcone;
   publications: Publication[];
   chargement: boolean;
   voirPlus: Href;
@@ -31,7 +31,7 @@ export function SectionCarrousel({ titre, icon, publications, chargement, voirPl
     <View style={styles.section}>
       <View style={styles.entete}>
         <View style={styles.titreBloc}>
-          <Ionicons name={icon} size={18} color={Colors.gold} />
+          <Icone nom={icon} taille={20} couleur={Colors.emerald} />
           <Text style={styles.titre}>{titre}</Text>
         </View>
         <Pressable

@@ -1,34 +1,34 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, type Href } from 'expo-router';
-import { type ComponentProps, useState } from 'react';
+import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Icone, type NomIcone } from '@/components/icone';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 
 type Fonctionnalite = {
   label: string;
-  icon: ComponentProps<typeof Ionicons>['name'];
+  icon: NomIcone;
   href: Href;
   couleur: string; // icône
   fond: string; // tuile
 };
 
-// Couleurs de la charte : vert émeraude, jaune des actions, sable.
-const VERT = { couleur: Colors.card, fond: Colors.emerald };
-const JAUNE = { couleur: Colors.onYellow, fond: Colors.yellow };
+// Règle de la charte : jaune dans les pastilles vertes, vert foncé sur le jaune et sur le sable.
+const VERT = { couleur: Colors.yellow, fond: Colors.emerald };
+const JAUNE = { couleur: Colors.emerald, fond: Colors.yellow };
 const SABLE = { couleur: Colors.emerald, fond: Colors.sand };
 
 // Toutes les fonctionnalités ; les 3 premières sont affichées sur l'accueil.
 const FONCTIONNALITES: Fonctionnalite[] = [
-  { label: 'Sites', icon: 'globe-outline', href: '/sites', ...VERT },
-  { label: 'Tasbih', icon: 'ellipse-outline', href: '/tasbih', ...JAUNE },
-  { label: 'Voyage', icon: 'airplane-outline', href: '/voyage', ...SABLE },
-  { label: 'Coran', icon: 'book-outline', href: '/coran', ...VERT },
-  { label: 'Prières', icon: 'time-outline', href: '/prieres', ...JAUNE },
-  { label: 'Livres', icon: 'library-outline', href: '/livres', ...SABLE },
-  { label: 'Cours', icon: 'play-circle-outline', href: '/livres?onglet=cours', ...VERT },
-  { label: 'Réglages', icon: 'settings-outline', href: '/plus', ...JAUNE },
+  { label: 'Sites', icon: 'sites', href: '/sites', ...VERT },
+  { label: 'Tasbih', icon: 'tasbih', href: '/tasbih', ...JAUNE },
+  { label: 'Voyage', icon: 'voyage', href: '/voyage', ...SABLE },
+  { label: 'Coran', icon: 'coran', href: '/coran', ...VERT },
+  { label: 'Prières', icon: 'heures_priere', href: '/prieres', ...JAUNE },
+  { label: 'Livres', icon: 'livres', href: '/livres', ...SABLE },
+  { label: 'Cours', icon: 'video', href: '/livres?onglet=cours', ...VERT },
+  { label: 'Rappels', icon: 'notifications', href: '/reglages/notifications', ...JAUNE },
 ];
 
 const NB_VISIBLES = 3;
@@ -47,7 +47,7 @@ function Tuile({
       accessibilityRole="button"
       accessibilityLabel={label}>
       <View style={[styles.carre, { backgroundColor: fond }]}>
-        <Ionicons name={icon} size={28} color={couleur} />
+        <Icone nom={icon} taille={28} couleur={couleur} />
       </View>
       <Text style={styles.label} numberOfLines={1}>
         {label}
@@ -71,7 +71,7 @@ export function Raccourcis() {
         {FONCTIONNALITES.slice(0, NB_VISIBLES).map((f) => (
           <Tuile key={f.label} {...f} onPress={() => aller(f.href)} />
         ))}
-        <Tuile label="Plus" icon="grid-outline" couleur={Colors.card} fond={Colors.emerald} onPress={() => setOuvert(true)} />
+        <Tuile label="Plus" icon="plus" couleur={Colors.yellow} fond={Colors.emerald} onPress={() => setOuvert(true)} />
       </View>
 
       <Modal visible={ouvert} transparent animationType="slide" onRequestClose={() => setOuvert(false)}>

@@ -1,23 +1,20 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
-import type { ComponentProps } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Icone, type NomIcone } from '@/components/icone';
 import { Colors, Fonts, Spacing } from '@/constants/theme';
 
-type IconName = ComponentProps<typeof Ionicons>['name'];
-
-const ICONES: Record<string, [IconName, IconName]> = {
-  index: ['home-outline', 'home'],
-  coran: ['book-outline', 'book'],
-  prieres: ['time-outline', 'time'],
-  plus: ['ellipsis-horizontal', 'ellipsis-horizontal'],
+const ICONES: Record<string, NomIcone> = {
+  index: 'accueil',
+  coran: 'coran',
+  prieres: 'heures_priere',
+  plus: 'plus',
 };
 
 /**
- * Barre du bas de la maquette : fond blanc, onglet actif en pilule verte avec son nom,
- * onglets inactifs réduits à leur icône grise.
+ * Barre du bas de la maquette : fond blanc, onglet actif en pilule verte avec son nom
+ * (icône jaune, comme le veut la charte), onglets inactifs réduits à leur icône grise.
  */
 export function BarreDuBas({ state, descriptors, emitter, navigateToTab, insets }: BottomTabBarProps) {
   return (
@@ -26,7 +23,7 @@ export function BarreDuBas({ state, descriptors, emitter, navigateToTab, insets 
         const actif = index === state.index;
         const { options } = descriptors[route.key];
         const titre = options.title ?? route.name;
-        const [icone, iconeActive] = ICONES[route.name] ?? ['ellipse-outline', 'ellipse'];
+        const icone = ICONES[route.name] ?? 'plus';
 
         const appuyer = () => {
           const evenement = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
@@ -45,7 +42,7 @@ export function BarreDuBas({ state, descriptors, emitter, navigateToTab, insets 
             accessibilityState={{ selected: actif }}
             accessibilityLabel={titre}>
             <View style={[styles.contenu, actif && styles.pilule]}>
-              <Ionicons name={actif ? iconeActive : icone} size={22} color={actif ? Colors.card : Colors.textSecondary} />
+              <Icone nom={icone} taille={22} couleur={actif ? Colors.yellow : Colors.textSecondary} />
               {actif && <Text style={styles.texte}>{titre}</Text>}
             </View>
           </Pressable>

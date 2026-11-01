@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Icone } from '@/components/icone';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { lieuActuel } from '@/lib/localisation';
 import { VILLES } from '@/lib/prayer';
@@ -31,7 +32,7 @@ export function ChoixLieu() {
   return (
     <>
       <Pressable style={styles.pastille} onPress={() => setOuvert(true)} accessibilityRole="button">
-        <Ionicons name={lieuGps ? 'navigate' : 'location-outline'} size={14} color={Colors.emerald} />
+        <Icone nom="localisation" taille={15} />
         <Text style={styles.pastilleTexte} numberOfLines={1}>
           {lieu.nom}
         </Text>

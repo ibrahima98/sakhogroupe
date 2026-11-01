@@ -1,9 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { HadithDuJour } from '@/components/hadith-du-jour';
+import { Icone } from '@/components/icone';
 import { Mosquee, Rosace } from '@/components/illustrations';
 import { BandeauErreur } from '@/components/liste-publications';
 import { Logo } from '@/components/logo';
@@ -54,7 +54,7 @@ function PrayerBanner() {
       </View>
       <View style={styles.priereHaut}>
         <View style={styles.lieu}>
-          <Ionicons name="location-outline" size={15} color={Colors.emerald} />
+          <Icone nom="localisation" taille={16} />
           <Text style={styles.lieuTexte} numberOfLines={1}>
             {lieu.nom}
           </Text>
@@ -80,7 +80,7 @@ function EnTete() {
         style={styles.cloche}
         accessibilityRole="button"
         accessibilityLabel="Notifications">
-        <Ionicons name="notifications-outline" size={20} color={Colors.emerald} />
+        <Icone nom="notifications" taille={20} />
       </Pressable>
     </View>
   );
@@ -90,7 +90,7 @@ function Invocation() {
   const inv = invocationDuJour(new Date());
   return (
     <View style={styles.invocation}>
-      <Text style={styles.sectionTitre}>Invocation du jour</Text>
+      <Text style={styles.invTitre}>Invocation du jour</Text>
       <Text style={styles.arabe}>{inv.arabe}</Text>
       <Text style={styles.invFr}>{inv.francais}</Text>
       <Text style={styles.invSource}>{inv.source}</Text>
@@ -107,25 +107,25 @@ export default function AccueilScreen() {
   const sections = [
     {
       titre: 'Vidéos',
-      icon: 'play-circle-outline' as const,
+      icon: 'video' as const,
       publications: publications.filter((p) => p.type === 'video'),
       voirPlus: '/publications?filtre=videos' as const,
     },
     {
       titre: 'Actualités',
-      icon: 'newspaper-outline' as const,
+      icon: 'article' as const,
       publications: publications.filter((p) => p.rubrique === 'actualite' && p.type === 'image'),
       voirPlus: '/publications?filtre=actualites' as const,
     },
     {
       titre: 'Voyages',
-      icon: 'airplane-outline' as const,
+      icon: 'voyage' as const,
       publications: publications.filter((p) => p.rubrique === 'voyage'),
       voirPlus: '/voyage' as const,
     },
     {
       titre: 'Cours',
-      icon: 'school-outline' as const,
+      icon: 'livres' as const,
       publications: publications.filter((p) => p.rubrique === 'cours'),
       voirPlus: '/livres?onglet=cours' as const,
     },
@@ -197,18 +197,19 @@ const styles = StyleSheet.create({
   dateJour: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary },
   dateSemaine: { fontFamily: Fonts.bold, fontSize: 13, color: Colors.text, textTransform: 'capitalize' },
   priereLabel: { fontFamily: Fonts.semibold, fontSize: 13, color: Colors.gold },
-  priereHeure: { fontFamily: Fonts.bold, fontSize: 40, lineHeight: 48, color: Colors.emerald },
+  // ExtraBold 800 réservé à l'heure de prière (charte, typographie).
+  priereHeure: { fontFamily: Fonts.extrabold, fontSize: 40, lineHeight: 50, color: Colors.emerald },
   priereReste: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary },
 
+  // Charte : texte arabe des invocations en blanc sur fond vert.
   invocation: {
-    backgroundColor: Colors.card,
+    backgroundColor: Colors.emerald,
     borderRadius: Radius.lg,
     padding: Spacing.three,
     gap: Spacing.two,
-    borderLeftWidth: 4,
-    borderLeftColor: Colors.yellow,
   },
-  arabe: { fontFamily: Fonts.arabic, fontSize: 22, lineHeight: 40, color: Colors.emerald, textAlign: 'right', writingDirection: 'rtl' },
-  invFr: { fontFamily: Fonts.regular, fontSize: 14, lineHeight: 20, color: Colors.text },
-  invSource: { fontFamily: Fonts.semibold, fontSize: 12, color: Colors.gold },
+  arabe: { fontFamily: Fonts.arabic, fontSize: 22, lineHeight: 40, color: Colors.card, textAlign: 'right', writingDirection: 'rtl' },
+  invTitre: { fontFamily: Fonts.semibold, fontSize: 15, color: Colors.card },
+  invFr: { fontFamily: Fonts.regular, fontSize: 14, lineHeight: 20, color: Colors.sand },
+  invSource: { fontFamily: Fonts.semibold, fontSize: 12, color: Colors.yellow },
 });

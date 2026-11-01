@@ -4,13 +4,15 @@ import type { ComponentProps } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Icone, estNomIcone, type NomIcone } from '@/components/icone';
 import { Rosace } from '@/components/illustrations';
 import { Logo } from '@/components/logo';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 
 type Item = {
   label: string;
-  icon: ComponentProps<typeof Ionicons>['name'];
+  /** Icône de la charte, ou icône générique quand la charte n'en prévoit pas. */
+  icon: NomIcone | ComponentProps<typeof Ionicons>['name'];
   href: Href;
 };
 
@@ -18,19 +20,19 @@ const SECTIONS: { title: string; items: Item[] }[] = [
   {
     title: 'Fonctionnalités',
     items: [
-      { label: 'Compteur de tasbih', icon: 'ellipse-outline', href: '/tasbih' },
-      { label: 'Livres', icon: 'library-outline', href: '/livres' },
-      { label: 'Cours', icon: 'play-circle-outline', href: '/livres?onglet=cours' },
-      { label: 'Voyages', icon: 'airplane-outline', href: '/voyage' },
-      { label: 'Nos sites', icon: 'globe-outline', href: '/sites' },
+      { label: 'Compteur de tasbih', icon: 'tasbih', href: '/tasbih' },
+      { label: 'Livres', icon: 'livres', href: '/livres' },
+      { label: 'Cours', icon: 'video', href: '/livres?onglet=cours' },
+      { label: 'Voyages', icon: 'voyage', href: '/voyage' },
+      { label: 'Nos sites', icon: 'sites', href: '/sites' },
     ],
   },
   {
     title: 'Préférences',
     items: [
       { label: 'Langue', icon: 'language-outline', href: '/reglages/langue' },
-      { label: 'Méthode de prière', icon: 'compass-outline', href: '/reglages/methode-priere' },
-      { label: 'Notifications', icon: 'notifications-outline', href: '/reglages/notifications' },
+      { label: 'Méthode de prière', icon: 'heures_priere', href: '/reglages/methode-priere' },
+      { label: 'Notifications', icon: 'notifications', href: '/reglages/notifications' },
     ],
   },
   {
@@ -49,7 +51,11 @@ function Row({ item }: { item: Item }) {
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
       onPress={() => router.push(item.href)}
       accessibilityRole="button">
-      <Ionicons name={item.icon} size={22} color={Colors.emerald} />
+      {estNomIcone(item.icon) ? (
+        <Icone nom={item.icon} taille={22} />
+      ) : (
+        <Ionicons name={item.icon} size={22} color={Colors.emerald} />
+      )}
       <Text style={styles.rowLabel}>{item.label}</Text>
       <Ionicons name="chevron-forward" size={18} color={Colors.textSecondary} />
     </Pressable>

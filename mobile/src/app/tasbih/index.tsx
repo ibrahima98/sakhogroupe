@@ -6,6 +6,7 @@ import { type ComponentProps, useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Icone, estNomIcone, type NomIcone } from '@/components/icone';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { useMaintenant } from '@/lib/prayer';
 import {
@@ -42,14 +43,14 @@ function Action({
   couleur,
   onPress,
 }: {
-  icon: ComponentProps<typeof Ionicons>['name'];
+  icon: NomIcone | ComponentProps<typeof Ionicons>['name'];
   label: string;
   couleur: string;
   onPress: () => void;
 }) {
   return (
     <Pressable onPress={onPress} style={styles.action} accessibilityLabel={label} hitSlop={6}>
-      <Ionicons name={icon} size={24} color={couleur} />
+      {estNomIcone(icon) ? <Icone nom={icon} couleur={couleur} /> : <Ionicons name={icon} size={24} color={couleur} />}
     </Pressable>
   );
 }
@@ -135,11 +136,11 @@ export default function TasbihScreen() {
         <Text style={[styles.message, { color: etat.nuit ? Colors.yellow : Colors.gold }]}>{message ?? ' '}</Text>
 
         <View style={[styles.actions, { backgroundColor: c.carte, borderColor: c.sable }]}>
-          <Action icon="refresh" label="Réinitialiser" couleur={c.texte} onPress={reinitialiser} />
-          <Action icon="download-outline" label="Enregistrer la séance" couleur={c.texte} onPress={enregistrer} />
+          <Action icon="reinitialiser" label="Réinitialiser" couleur={c.texte} onPress={reinitialiser} />
+          <Action icon="telecharger" label="Enregistrer la séance" couleur={c.texte} onPress={enregistrer} />
           <Action icon="time-outline" label="Historique" couleur={c.texte} onPress={() => router.push('/tasbih/historique')} />
           <Action
-            icon={etat.nuit ? 'sunny-outline' : 'moon-outline'}
+            icon={etat.nuit ? 'sunny-outline' : 'mode_nuit'}
             label={etat.nuit ? 'Mode jour' : 'Mode nuit'}
             couleur={c.texte}
             onPress={basculerNuit}
