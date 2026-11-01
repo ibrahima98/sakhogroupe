@@ -8,7 +8,7 @@ import { synchroniser, synchroPerimee } from '../lib/sync.js';
 const RUBRIQUES: Rubrique[] = ['actualite', 'cours', 'voyage'];
 
 /**
- * GET /api/publications?site=seneinfo.net&rubrique=actualite,voyage&limite=20
+ * GET /api/publications?site=seneinfo.net&rubrique=actualite,voyage&type=video&limite=20
  * Dernières publications, de la plus récente à la plus ancienne.
  */
 export async function GET(request: Request) {
@@ -17,6 +17,7 @@ export async function GET(request: Request) {
   const rubriques = (params.get('rubrique')?.split(',') ?? RUBRIQUES).filter((r): r is Rubrique =>
     RUBRIQUES.includes(r as Rubrique),
   );
+  const type = params.get('type');
   const limite = Math.min(Math.max(Number(params.get('limite')) || 20, 1), 50);
 
   // Rafraîchit les sites en arrière-plan si la dernière synchro date de plus de 15 min
@@ -31,6 +32,7 @@ export async function GET(request: Request) {
       from publications
       where rubrique in ${sql(rubriques)}
         ${site ? sql`and site = ${site}` : sql``}
+        ${type === 'video' || type === 'image' ? sql`and type = ${type}` : sql``}
       order by coalesce(media_url, id), date desc
     ) p
     order by date desc

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { StyleSheet, Text, View, Pressable } from 'react-native';
+import { Pressable, type StyleProp, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { dateRelative, nomSite, type Publication } from '@/lib/publications';
@@ -8,15 +8,17 @@ import { dateRelative, nomSite, type Publication } from '@/lib/publications';
 type Props = {
   publication: Publication;
   onPress: (publication: Publication) => void;
+  /** Ex. largeur fixe dans un carrousel. */
+  style?: StyleProp<ViewStyle>;
 };
 
 /** Carte unique pour image et vidéo : affiche 16:9, badge, titre sur 2 lignes, site, date. */
-export function PublicationCard({ publication, onPress }: Props) {
+export function PublicationCard({ publication, onPress, style }: Props) {
   const estVideo = publication.type === 'video';
   return (
     <Pressable
       onPress={() => onPress(publication)}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.card, style, pressed && styles.pressed]}
       accessibilityRole="button"
       accessibilityLabel={`${estVideo ? 'Vidéo' : 'Photo'} : ${publication.titre}`}>
       <View style={styles.afficheBox}>
@@ -32,7 +34,9 @@ export function PublicationCard({ publication, onPress }: Props) {
             <Ionicons name="play" size={22} color={Colors.emerald} />
           </View>
         )}
-        <Text style={styles.badge}>{estVideo ? (publication.duree ?? 'Vidéo') : 'Photo'}</Text>
+        <Text style={styles.badge}>
+          {estVideo ? (publication.duree ?? 'Vidéo') : publication.rubrique === 'cours' ? 'Cours' : 'Photo'}
+        </Text>
       </View>
       <View style={styles.texte}>
         <Text style={styles.titre} numberOfLines={2}>
@@ -49,9 +53,9 @@ export function PublicationCard({ publication, onPress }: Props) {
 }
 
 /** Carte grisée affichée pendant le chargement. */
-export function PublicationCardSkeleton() {
+export function PublicationCardSkeleton({ style }: { style?: StyleProp<ViewStyle> }) {
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, style]}>
       <View style={[styles.affiche, { backgroundColor: Colors.skeleton }]} />
       <View style={styles.texte}>
         <View style={[styles.ligne, { width: '90%' }]} />
@@ -63,7 +67,7 @@ export function PublicationCardSkeleton() {
 
 const styles = StyleSheet.create({
   card: { backgroundColor: Colors.card, borderRadius: Radius.md, overflow: 'hidden' },
-  pressed: { opacity: 0.85 },
+  pressed: { opacity: 0.9, transform: [{ scale: 0.98 }] },
   afficheBox: { position: 'relative' },
   affiche: { width: '100%', aspectRatio: 16 / 9, backgroundColor: Colors.sand },
   sansAffiche: { alignItems: 'center', justifyContent: 'center' },

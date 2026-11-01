@@ -13,7 +13,7 @@ const LANGUES = [
 
 export default function LangueScreen() {
   return (
-    <ScrollView contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
       <View style={styles.carte}>
         {LANGUES.map((l) => (
           <OptionRow key={l.id} titre={l.nom} details={l.details} choisi={l.id === 'fr'} desactive={!l.dispo} />

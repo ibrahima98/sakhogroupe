@@ -2,21 +2,40 @@ import { sql } from '../lib/db.js';
 import { json, options } from '../lib/http.js';
 import { SITES } from '../lib/sites.js';
 
-/** GET /api/sites : les sites, avec l'état de leur dernière synchro. */
+/** GET /api/sites : les sites, leur fiche de présentation et l'état de leur dernière synchro. */
 export async function GET() {
-  const etats = await sql<{ slug: string; derniere_synchro: Date | null; derniere_erreur: string | null }[]>`
-    select slug, derniere_synchro, derniere_erreur from sites
+  const etats = await sql<
+    {
+      slug: string;
+      derniere_synchro: Date | null;
+      derniere_erreur: string | null;
+      titre: string | null;
+      description: string | null;
+      image: string | null;
+      email: string | null;
+      telephone: string | null;
+    }[]
+  >`
+    select slug, derniere_synchro, derniere_erreur, titre, description, image, email, telephone from sites
   `;
   const parSlug = new Map(etats.map((e) => [e.slug, e]));
   return json(
-    SITES.map(({ slug, nom, url, rubrique }) => ({
-      slug,
-      nom,
-      url,
-      rubrique,
-      derniere_synchro: parSlug.get(slug)?.derniere_synchro ?? null,
-      disponible: !parSlug.get(slug)?.derniere_erreur,
-    })),
+    SITES.map(({ slug, nom, url, rubrique }) => {
+      const e = parSlug.get(slug);
+      return {
+        slug,
+        nom,
+        url,
+        rubrique,
+        titre: e?.titre ?? null,
+        description: e?.description ?? null,
+        image: e?.image ?? null,
+        email: e?.email ?? null,
+        telephone: e?.telephone ?? null,
+        derniere_synchro: e?.derniere_synchro ?? null,
+        disponible: !e?.derniere_erreur,
+      };
+    }),
     { cache: 'public, s-maxage=60' },
   );
 }

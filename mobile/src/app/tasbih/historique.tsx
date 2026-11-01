@@ -37,6 +37,7 @@ export default function HistoriqueScreen() {
   const { historique, parJour } = useTasbih();
   return (
     <FlatList
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: Colors.background }}
       contentContainerStyle={styles.contenu}
       data={historique}

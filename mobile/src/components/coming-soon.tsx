@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ComponentProps } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import type { ComponentProps, ReactElement } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 
@@ -8,12 +8,19 @@ type Props = {
   title: string;
   description: string;
   icon: ComponentProps<typeof Ionicons>['name'];
+  /** Contenu affiché au-dessus (ex. choix Livres / Cours). */
+  entete?: ReactElement;
 };
 
 /** Écran provisoire pour les pages pas encore développées. */
-export function ComingSoon({ title, description, icon }: Props) {
+export function ComingSoon({ title, description, icon, entete }: Props) {
   return (
-    <View style={styles.container}>
+    // Défilant avec insets automatiques : rien ne passe sous l'en-tête iOS.
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      style={styles.page}
+      contentContainerStyle={styles.container}>
+      {entete}
       <View style={styles.panel}>
         <View style={styles.iconCircle}>
           <Ionicons name={icon} size={32} color={Colors.emerald} />
@@ -22,16 +29,17 @@ export function ComingSoon({ title, description, icon }: Props) {
         <Text style={styles.description}>{description}</Text>
         <Text style={styles.badge}>En cours de développement</Text>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: Colors.background },
   container: {
-    flex: 1,
-    backgroundColor: Colors.background,
+    flexGrow: 1,
     justifyContent: 'center',
     padding: Spacing.three,
+    gap: Spacing.four,
   },
   panel: {
     backgroundColor: Colors.sand,

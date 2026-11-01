@@ -6,10 +6,17 @@
 -- Sites sources et publications (format_publication.json + rubrique)
 -- ---------------------------------------------------------------------------
 create table if not exists sites (
-  slug text primary key,                      -- ex. tijanizawiya.net
+  slug text primary key,                      -- ex. tijanizawiya.com
   derniere_synchro timestamptz,
   derniere_erreur text
 );
+
+-- Fiche de présentation lue sur la page d'accueil de chaque site.
+alter table sites add column if not exists titre text;
+alter table sites add column if not exists description text;
+alter table sites add column if not exists image text;
+alter table sites add column if not exists email text;
+alter table sites add column if not exists telephone text;
 
 create table if not exists publications (
   id text primary key,                        -- ex. sn-97610

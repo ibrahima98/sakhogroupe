@@ -8,7 +8,7 @@ import { modifierPreferences, usePreferences } from '@/lib/preferences';
 export default function MethodePriereScreen() {
   const { methodePriere } = usePreferences();
   return (
-    <ScrollView contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
       <Text style={styles.intro}>
         La méthode fixe l’angle du soleil utilisé pour Fajr et Isha. Les horaires de l’accueil se mettent à jour
         aussitôt.

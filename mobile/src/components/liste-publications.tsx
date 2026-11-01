@@ -1,11 +1,10 @@
-import * as WebBrowser from 'expo-web-browser';
-import { type ReactElement, useState } from 'react';
+import type { ReactElement } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
-import { ImageViewer } from '@/components/image-viewer';
+import { useOuvrirPublication } from '@/components/ouvrir-publication';
 import { PublicationCard, PublicationCardSkeleton } from '@/components/publication-card';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
-import type { Publication, usePublications } from '@/lib/publications';
+import type { usePublications } from '@/lib/publications';
 
 type Props = {
   etat: ReturnType<typeof usePublications>;
@@ -21,18 +20,13 @@ type Props = {
  */
 export function ListePublications({ etat, entete, pied, vide = 'Aucune publication pour le moment.' }: Props) {
   const { publications, chargement, erreur, depuisCache, actualiser } = etat;
-  const [photo, setPhoto] = useState<Publication | null>(null);
+  const { ouvrir, visionneuse } = useOuvrirPublication();
   const premierChargement = chargement && publications.length === 0;
-
-  const ouvrir = (p: Publication) => {
-    if (p.type === 'video') WebBrowser.openBrowserAsync(p.media_url ?? p.url);
-    else if (p.affiche) setPhoto(p);
-    else WebBrowser.openBrowserAsync(p.url);
-  };
 
   return (
     <>
       <FlatList
+        contentInsetAdjustmentBehavior="automatic"
         data={premierChargement ? [] : publications}
         keyExtractor={(p) => p.id}
         renderItem={({ item }) => <PublicationCard publication={item} onPress={ouvrir} />}
@@ -42,18 +36,7 @@ export function ListePublications({ etat, entete, pied, vide = 'Aucune publicati
         ListHeaderComponent={
           <View style={styles.entete}>
             {entete}
-            {erreur && (
-              <View style={styles.erreur}>
-                <Text style={styles.erreurTexte}>
-                  {depuisCache
-                    ? 'Hors ligne : voici les dernières publications gardées en mémoire.'
-                    : `Impossible de charger les publications. ${erreur}`}
-                </Text>
-                <Pressable onPress={actualiser} style={styles.reessayer}>
-                  <Text style={styles.reessayerTexte}>Réessayer</Text>
-                </Pressable>
-              </View>
-            )}
+            {erreur && <BandeauErreur erreur={erreur} depuisCache={depuisCache} onReessayer={actualiser} />}
           </View>
         }
         ListEmptyComponent={
@@ -68,12 +51,32 @@ export function ListePublications({ etat, entete, pied, vide = 'Aucune publicati
         }
         ListFooterComponent={pied}
       />
-      <ImageViewer
-        publication={photo}
-        onClose={() => setPhoto(null)}
-        onOpenSite={(p) => WebBrowser.openBrowserAsync(p.url)}
-      />
+      {visionneuse}
     </>
+  );
+}
+
+/** Erreur de chargement, ou rappel qu'on affiche la mémoire hors ligne, avec « Réessayer ». */
+export function BandeauErreur({
+  erreur,
+  depuisCache,
+  onReessayer,
+}: {
+  erreur: string;
+  depuisCache: boolean;
+  onReessayer: () => void;
+}) {
+  return (
+    <View style={styles.erreur}>
+      <Text style={styles.erreurTexte}>
+        {depuisCache
+          ? 'Hors ligne : voici les dernières publications gardées en mémoire.'
+          : `Impossible de charger les publications. ${erreur}`}
+      </Text>
+      <Pressable onPress={onReessayer} style={styles.reessayer}>
+        <Text style={styles.reessayerTexte}>Réessayer</Text>
+      </Pressable>
+    </View>
   );
 }
 

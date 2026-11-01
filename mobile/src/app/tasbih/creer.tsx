@@ -50,7 +50,7 @@ export default function CreerTasbihScreen() {
 
   return (
     <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentContainerStyle={styles.contenu} keyboardShouldPersistTaps="handled">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu} keyboardShouldPersistTaps="handled">
         <View style={styles.apercu}>
           <Text style={styles.apercuLabel}>Aperçu</Text>
           <Text style={styles.apercuTexte}>{texte.trim() || 'سُبْحَانَ ٱللَّهِ'}</Text>

@@ -88,7 +88,7 @@ export default function TasbihScreen() {
           headerTintColor: etat.nuit ? Colors.sand : Colors.emerald,
         }}
       />
-      <ScrollView contentContainerStyle={styles.contenu}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
         <View style={styles.haut}>
           <Pressable style={[styles.mesTasbih, { backgroundColor: c.sable }]} onPress={() => setChoixOuvert(true)}>
             <Text style={[styles.mesTasbihTexte, { color: c.texte }]} numberOfLines={1}>

@@ -1,3 +1,6 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useCallback, useEffect, useState } from 'react';
+
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 // Connexions mobiles parfois faibles : on retente avant d'afficher une erreur.
@@ -54,4 +57,52 @@ export async function apiGet<T>(chemin: string, params: Record<string, string | 
       await attendre(ATTENTES_MS[i]);
     }
   }
+}
+
+export type EtatApi<T> = {
+  donnees: T | null;
+  chargement: boolean;
+  erreur: string | null;
+  /** true quand on affiche la dernière réponse gardée en mémoire (hors ligne). */
+  depuisCache: boolean;
+};
+
+type Params = Record<string, string | number | undefined>;
+
+/** En cas d'échec, renvoie la dernière réponse réussie gardée sur le téléphone. */
+async function chargerAvecCache<T>(cle: string): Promise<EtatApi<T>> {
+  const { chemin, params } = JSON.parse(cle) as { chemin: string; params: Params };
+  try {
+    const donnees = await apiGet<T>(chemin, params);
+    AsyncStorage.setItem(`api:${cle}`, JSON.stringify(donnees)).catch(() => {});
+    return { donnees, chargement: false, erreur: null, depuisCache: false };
+  } catch (e) {
+    const erreur = e instanceof Error ? e.message : String(e);
+    const cache = await AsyncStorage.getItem(`api:${cle}`).catch(() => null);
+    return { donnees: cache ? (JSON.parse(cache) as T) : null, chargement: false, erreur, depuisCache: !!cache };
+  }
+}
+
+/** Charge une route de l'API avec mémoire hors ligne et actualisation manuelle. */
+export function useApi<T>(chemin: string, params: Params = {}) {
+  // Clé stable : un objet recréé à chaque rendu ne doit pas relancer le chargement.
+  const cle = JSON.stringify({ chemin, params });
+  const [etat, setEtat] = useState<EtatApi<T>>({ donnees: null, chargement: true, erreur: null, depuisCache: false });
+
+  const actualiser = useCallback(async () => {
+    setEtat((e) => ({ ...e, chargement: true, erreur: null }));
+    setEtat(await chargerAvecCache<T>(cle));
+  }, [cle]);
+
+  useEffect(() => {
+    let annule = false;
+    chargerAvecCache<T>(cle).then((nouvelEtat) => {
+      if (!annule) setEtat(nouvelEtat);
+    });
+    return () => {
+      annule = true;
+    };
+  }, [cle]);
+
+  return { ...etat, actualiser };
 }

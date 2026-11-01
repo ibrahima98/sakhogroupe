@@ -59,22 +59,16 @@ export default function LivresScreen() {
   const { onglet } = useLocalSearchParams<{ onglet?: Onglet }>();
   if (onglet === 'cours') return <Cours />;
   return (
-    <View style={styles.page}>
-      <View style={styles.haut}>
-        <Choix onglet="livres" />
-      </View>
-      <ComingSoon
-        title="Livres (PDF)"
-        description="Les livres ajoutés par l’administrateur apparaîtront ici, avec leur couverture et un lecteur."
-        icon="library-outline"
-      />
-    </View>
+    <ComingSoon
+      entete={<Choix onglet="livres" />}
+      title="Livres (PDF)"
+      description="Les livres ajoutés par l’administrateur apparaîtront ici, avec leur couverture et un lecteur."
+      icon="library-outline"
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: Colors.background },
-  haut: { padding: Spacing.three, paddingBottom: 0 },
   choix: { flexDirection: 'row', backgroundColor: Colors.sand, borderRadius: Radius.pill, padding: 4 },
   option: {
     flex: 1,

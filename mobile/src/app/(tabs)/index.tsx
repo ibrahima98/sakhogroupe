@@ -1,18 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ListePublications } from '@/components/liste-publications';
+import { HadithDuJour } from '@/components/hadith-du-jour';
+import { BandeauErreur } from '@/components/liste-publications';
 import { Logo } from '@/components/logo';
+import { useOuvrirPublication } from '@/components/ouvrir-publication';
 import { Raccourcis } from '@/components/raccourcis';
+import { SectionCarrousel } from '@/components/section-carrousel';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { formatDuree, formatHeure, prochainePriere, useMaintenant } from '@/lib/prayer';
 import { usePreferences } from '@/lib/preferences';
-import { type Rubrique, usePublications } from '@/lib/publications';
-
-// L'accueil montre l'actualité et les offres de voyage ; les cours ont leur page.
-const RUBRIQUES_ACCUEIL: Rubrique[] = ['actualite', 'voyage'];
+import { usePublications } from '@/lib/publications';
 
 // Invocations tirées du Coran (traduction à valider avec le client).
 const INVOCATIONS = [
@@ -74,29 +74,70 @@ function Invocation() {
 }
 
 export default function AccueilScreen() {
-  const etat = usePublications({ rubriques: RUBRIQUES_ACCUEIL, limite: 20 });
+  // Un seul appel pour toutes les sections ; chacune n'affiche que quelques cartes.
+  const etat = usePublications({ limite: 50 });
+  const { publications, chargement, erreur, depuisCache, actualiser } = etat;
+  const { ouvrir, visionneuse } = useOuvrirPublication();
+
+  const sections = [
+    {
+      titre: 'Vidéos',
+      icon: 'play-circle-outline' as const,
+      publications: publications.filter((p) => p.type === 'video'),
+      voirPlus: '/publications?filtre=videos' as const,
+    },
+    {
+      titre: 'Actualités',
+      icon: 'newspaper-outline' as const,
+      publications: publications.filter((p) => p.rubrique === 'actualite' && p.type === 'image'),
+      voirPlus: '/publications?filtre=actualites' as const,
+    },
+    {
+      titre: 'Voyages',
+      icon: 'airplane-outline' as const,
+      publications: publications.filter((p) => p.rubrique === 'voyage'),
+      voirPlus: '/voyage' as const,
+    },
+    {
+      titre: 'Cours',
+      icon: 'school-outline' as const,
+      publications: publications.filter((p) => p.rubrique === 'cours'),
+      voirPlus: '/livres?onglet=cours' as const,
+    },
+  ];
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ListePublications
-        etat={etat}
-        entete={
-          <View style={styles.entete}>
-            <Logo />
-            <PrayerBanner />
-            <Raccourcis />
-            <Text style={styles.sectionTitre}>Dernières publications</Text>
-          </View>
-        }
-        pied={<Invocation />}
-      />
+      <ScrollView
+        contentContainerStyle={styles.contenu}
+        refreshControl={<RefreshControl refreshing={chargement && publications.length > 0} onRefresh={actualiser} />}>
+        <View style={styles.haut}>
+          <Logo />
+          <PrayerBanner />
+          <Raccourcis />
+          <HadithDuJour />
+          {erreur && <BandeauErreur erreur={erreur} depuisCache={depuisCache} onReessayer={actualiser} />}
+        </View>
+
+        {sections.map((section) => (
+          <SectionCarrousel key={section.titre} {...section} chargement={chargement} onOuvrir={ouvrir} />
+        ))}
+
+        <View style={styles.bas}>
+          <Invocation />
+        </View>
+      </ScrollView>
+      {visionneuse}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.background },
-  entete: { gap: Spacing.three },
+  // Les carrousels vont d'un bord à l'autre ; le reste garde la marge de 16.
+  contenu: { paddingTop: Spacing.three, paddingBottom: Spacing.five, gap: Spacing.four },
+  haut: { gap: Spacing.three, paddingHorizontal: Spacing.three },
+  bas: { paddingHorizontal: Spacing.three },
   sectionTitre: { fontFamily: Fonts.semibold, fontSize: 16, color: Colors.text },
 
   priere: { backgroundColor: Colors.emerald, borderRadius: Radius.lg, padding: Spacing.three + 4, gap: 2 },
@@ -108,7 +149,6 @@ const styles = StyleSheet.create({
   priereReste: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.sand },
 
   invocation: {
-    marginTop: Spacing.four,
     backgroundColor: Colors.card,
     borderRadius: Radius.lg,
     padding: Spacing.three,

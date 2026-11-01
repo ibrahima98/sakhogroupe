@@ -1,6 +1,8 @@
 import type { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 
+import { useApi } from '@/lib/api';
+
 export type SiteInfo = {
   slug: string;
   nom: string;
@@ -47,3 +49,20 @@ export const SITES: SiteInfo[] = [
     icon: 'newspaper-outline',
   },
 ];
+
+/** Fiche d'un site renvoyée par GET /api/sites (lue sur sa page d'accueil). */
+export type FicheSite = {
+  slug: string;
+  nom: string;
+  url: string;
+  titre: string | null;
+  description: string | null;
+  image: string | null;
+  email: string | null;
+  telephone: string | null;
+  disponible: boolean;
+};
+
+export function useFichesSites() {
+  return useApi<FicheSite[]>('/api/sites');
+}

@@ -34,7 +34,7 @@ const SECTIONS = [
 
 export default function ConfidentialiteScreen() {
   return (
-    <ScrollView contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
       {SECTIONS.map((s) => (
         <View key={s.titre} style={styles.carte}>
           <Text style={styles.titre}>{s.titre}</Text>

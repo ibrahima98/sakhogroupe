@@ -14,7 +14,7 @@ export default function NotificationsScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
       <Text style={styles.intro}>
         {rappelsDisponibles
           ? `Un rappel à l’heure de chaque prière activée, calculée pour ${lieu.nom}. Les rappels fonctionnent sans connexion.`

@@ -1,5 +1,6 @@
 import { recupererPublications } from './adapters.js';
 import { sql } from './db.js';
+import { recupererFiche } from './fiche.js';
 import { SITES, type SiteConfig } from './sites.js';
 
 export type Resultat = { site: string; publications: number; erreur?: string };
@@ -7,8 +8,23 @@ export type Resultat = { site: string; publications: number; erreur?: string };
 /** Délai minimal entre deux synchros déclenchées par une lecture. */
 export const FRAICHEUR_MS = 15 * 60_000;
 
+/** Met à jour la fiche du site ; un échec ici n'empêche pas la synchro des publications. */
+async function synchroniserFiche(site: SiteConfig) {
+  try {
+    const f = await recupererFiche(site.url);
+    await sql`
+      update sites set titre = ${f.titre}, description = ${f.description}, image = ${f.image},
+        email = ${f.email}, telephone = ${f.telephone}
+      where slug = ${site.slug}
+    `;
+  } catch {
+    // On garde la fiche précédente.
+  }
+}
+
 async function synchroniserSite(site: SiteConfig): Promise<Resultat> {
   await sql`insert into sites (slug) values (${site.slug}) on conflict do nothing`;
+  await synchroniserFiche(site);
   try {
     const publications = await recupererPublications(site);
     // Dédoublonne (un même id peut apparaître deux fois sur une page).

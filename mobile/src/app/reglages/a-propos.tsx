@@ -9,7 +9,7 @@ import { SITES } from '@/lib/sites';
 
 export default function AProposScreen() {
   return (
-    <ScrollView contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
       <View style={styles.entete}>
         <Logo />
         <Text style={styles.texte}>

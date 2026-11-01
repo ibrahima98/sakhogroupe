@@ -56,7 +56,8 @@ export default function RootLayout() {
           headerBackButtonDisplayMode: 'minimal',
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="sites" options={{ title: 'Sites' }} />
+        <Stack.Screen name="sites" options={{ title: 'Nos sites' }} />
+        <Stack.Screen name="publications" options={{ title: 'Publications' }} />
         <Stack.Screen name="tasbih/index" options={{ title: 'Compteur de tasbih' }} />
         <Stack.Screen name="tasbih/creer" options={{ title: 'Créer mon tasbih' }} />
         <Stack.Screen name="tasbih/historique" options={{ title: 'Historique' }} />
