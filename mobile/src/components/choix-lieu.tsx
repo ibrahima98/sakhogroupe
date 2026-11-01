@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
     padding: Spacing.three,
   },
-  gpsTexte: { fontFamily: Fonts.semibold, fontSize: 14, color: Colors.emerald },
+  gpsTexte: { fontFamily: Fonts.bold, fontSize: 14, color: Colors.onYellow },
   erreur: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.danger },
   ville: {
     flexDirection: 'row',

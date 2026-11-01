@@ -48,5 +48,5 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two + 2,
     alignItems: 'center',
   },
-  boutonTexte: { fontFamily: Fonts.semibold, fontSize: 14, color: Colors.emerald },
+  boutonTexte: { fontFamily: Fonts.bold, fontSize: 14, color: Colors.onYellow },
 });

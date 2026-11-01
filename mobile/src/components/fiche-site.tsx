@@ -29,8 +29,8 @@ function Action({
       onPress={onPress}
       style={({ pressed }) => [styles.action, principal && styles.actionPrincipale, pressed && styles.presse]}
       accessibilityRole="button">
-      <Ionicons name={icon} size={16} color={Colors.emerald} />
-      <Text style={styles.actionTexte}>{label}</Text>
+      <Ionicons name={icon} size={16} color={principal ? Colors.onYellow : Colors.emerald} />
+      <Text style={[styles.actionTexte, principal && { color: Colors.onYellow }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
   },
   corps: { padding: Spacing.three, gap: Spacing.one },
   nom: { fontFamily: Fonts.semibold, fontSize: 18, color: Colors.text },
-  domaine: { fontFamily: Fonts.medium, fontSize: 12, color: Colors.orange },
+  domaine: { fontFamily: Fonts.semibold, fontSize: 11, color: Colors.gold },
   description: { fontFamily: Fonts.regular, fontSize: 14, lineHeight: 21, color: Colors.textSecondary, marginTop: 2 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.two },
   action: {

@@ -31,7 +31,7 @@ export function SectionCarrousel({ titre, icon, publications, chargement, voirPl
     <View style={styles.section}>
       <View style={styles.entete}>
         <View style={styles.titreBloc}>
-          <Ionicons name={icon} size={18} color={Colors.orange} />
+          <Ionicons name={icon} size={18} color={Colors.gold} />
           <Text style={styles.titre}>{titre}</Text>
         </View>
         <Pressable

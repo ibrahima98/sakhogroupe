@@ -23,7 +23,7 @@ export default function VoyageScreen() {
             Forfaits avec vols, hébergement, visas, transport entre Médine et La Mecque et accompagnement.
           </Text>
           <Pressable style={styles.bouton} onPress={() => WebBrowser.openBrowserAsync(AGENCE)}>
-            <Ionicons name="chatbubble-ellipses-outline" size={16} color={Colors.emerald} />
+            <Ionicons name="chatbubble-ellipses-outline" size={16} color={Colors.onYellow} />
             <Text style={styles.boutonTexte}>Demander des infos</Text>
           </Pressable>
         </View>
@@ -46,5 +46,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
   },
-  boutonTexte: { fontFamily: Fonts.semibold, fontSize: 13, color: Colors.emerald },
+  boutonTexte: { fontFamily: Fonts.bold, fontSize: 13, color: Colors.onYellow },
 });

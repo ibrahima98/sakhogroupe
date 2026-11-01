@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Rosace } from '@/components/illustrations';
 import { Logo } from '@/components/logo';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 
@@ -58,6 +59,7 @@ function Row({ item }: { item: Item }) {
 export default function PlusScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
+      <Rosace />
       <ScrollView contentContainerStyle={styles.content}>
         <Logo />
         {SECTIONS.map((section) => (
@@ -76,10 +78,10 @@ export default function PlusScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
+  safe: { flex: 1, backgroundColor: Colors.background, overflow: 'hidden' },
   content: { padding: Spacing.three, gap: Spacing.four },
   section: { gap: Spacing.two },
-  sectionTitle: { fontFamily: Fonts.semibold, fontSize: 14, color: Colors.textSecondary },
+  sectionTitle: { fontFamily: Fonts.semibold, fontSize: 13, color: Colors.gold },
   card: { backgroundColor: Colors.card, borderRadius: Radius.md, overflow: 'hidden' },
   row: {
     flexDirection: 'row',

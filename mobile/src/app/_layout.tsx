@@ -4,6 +4,7 @@ import {
   Poppins_500Medium,
   Poppins_600SemiBold,
   Poppins_700Bold,
+  Poppins_800ExtraBold,
   useFonts,
 } from '@expo-google-fonts/poppins';
 import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
@@ -11,7 +12,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
-import { Colors, Fonts } from '@/constants/theme';
+import { EnTetePage } from '@/components/en-tete-page';
+import { Colors } from '@/constants/theme';
 import { useSynchroRappels } from '@/lib/rappels';
 
 SplashScreen.preventAutoHideAsync();
@@ -35,6 +37,7 @@ export default function RootLayout() {
     Poppins_500Medium,
     Poppins_600SemiBold,
     Poppins_700Bold,
+    Poppins_800ExtraBold,
     Amiri_400Regular,
     Amiri_700Bold,
   });
@@ -50,10 +53,10 @@ export default function RootLayout() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
+          // En-tête de la maquette (titre gras à gauche) au lieu de l'en-tête natif centré.
+          header: (props) => <EnTetePage {...props} />,
           headerTintColor: Colors.emerald,
-          headerTitleStyle: { fontFamily: Fonts.semibold },
-          headerShadowVisible: false,
-          headerBackButtonDisplayMode: 'minimal',
+          contentStyle: { backgroundColor: Colors.background },
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="sites" options={{ title: 'Nos sites' }} />

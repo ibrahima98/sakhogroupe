@@ -15,7 +15,7 @@ export function HadithDuJour() {
     <View style={styles.carte}>
       <View style={styles.haut}>
         <View style={styles.etiquette}>
-          <Ionicons name="sparkles" size={12} color={Colors.emerald} />
+          <Ionicons name="sparkles" size={12} color={Colors.onYellow} />
           <Text style={styles.etiquetteTexte}>Hadith du jour</Text>
         </View>
         <Pressable onPress={partager} hitSlop={10} accessibilityRole="button" accessibilityLabel="Partager le hadith">
@@ -31,12 +31,12 @@ export function HadithDuJour() {
 
 const styles = StyleSheet.create({
   carte: {
-    backgroundColor: '#14513F',
+    backgroundColor: Colors.emerald,
     borderRadius: Radius.lg,
     padding: Spacing.three + 4,
     gap: Spacing.two,
     borderWidth: 1,
-    borderColor: '#2A6B57',
+    borderColor: Colors.emeraldDeep,
   },
   haut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   etiquette: {
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.two + 2,
     paddingVertical: 3,
   },
-  etiquetteTexte: { fontFamily: Fonts.semibold, fontSize: 11, color: Colors.emerald },
+  etiquetteTexte: { fontFamily: Fonts.bold, fontSize: 11, color: Colors.onYellow },
   arabe: {
     fontFamily: Fonts.arabic,
     fontSize: 24,

@@ -88,6 +88,6 @@ const styles = StyleSheet.create({
   },
   nom: { fontFamily: Fonts.semibold, fontSize: 15, color: Colors.text },
   date: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary },
-  total: { fontFamily: Fonts.bold, fontSize: 20, color: '#C8960C' },
+  total: { fontFamily: Fonts.bold, fontSize: 20, color: Colors.goldCounter },
   vide: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary, textAlign: 'center' },
 });

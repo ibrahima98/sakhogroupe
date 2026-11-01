@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Link } from 'expo-router';
+import { router } from 'expo-router';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { HadithDuJour } from '@/components/hadith-du-jour';
+import { Mosquee, Rosace } from '@/components/illustrations';
 import { BandeauErreur } from '@/components/liste-publications';
 import { Logo } from '@/components/logo';
 import { useOuvrirPublication } from '@/components/ouvrir-publication';
@@ -38,26 +39,50 @@ function invocationDuJour(date: Date) {
   return INVOCATIONS[jour % INVOCATIONS.length];
 }
 
+/** Bloc prière de la maquette : lieu, date, prochaine prière et mosquée sur le fond beige. */
 function PrayerBanner() {
   const maintenant = useMaintenant();
   const { methodePriere, lieu } = usePreferences();
   const { nom, heure } = prochainePriere(lieu, maintenant, methodePriere);
-  const date = maintenant.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const jour = maintenant.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const semaine = maintenant.toLocaleDateString('fr-FR', { weekday: 'long' });
 
   return (
-    <Link href="/prieres" asChild>
-      <Pressable style={styles.priere}>
-        <View style={styles.priereHaut}>
-          <Text style={styles.priereLieu}>
-            <Ionicons name="location-outline" size={13} /> {lieu.nom}
+    <Pressable onPress={() => router.push('/prieres')} style={styles.priere} accessibilityRole="button">
+      <View style={styles.mosquee} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <Mosquee largeur={150} />
+      </View>
+      <View style={styles.priereHaut}>
+        <View style={styles.lieu}>
+          <Ionicons name="location-outline" size={15} color={Colors.emerald} />
+          <Text style={styles.lieuTexte} numberOfLines={1}>
+            {lieu.nom}
           </Text>
-          <Text style={styles.priereDate}>{date}</Text>
         </View>
-        <Text style={styles.priereLabel}>Prochaine prière · {nom}</Text>
-        <Text style={styles.priereHeure}>{formatHeure(heure)}</Text>
-        <Text style={styles.priereReste}>Temps restant {formatDuree(heure.getTime() - maintenant.getTime())}</Text>
+        <View style={styles.date}>
+          <Text style={styles.dateJour}>{jour}</Text>
+          <Text style={styles.dateSemaine}>{semaine}</Text>
+        </View>
+      </View>
+      <Text style={styles.priereLabel}>Prochaine prière · {nom}</Text>
+      <Text style={styles.priereHeure}>{formatHeure(heure)}</Text>
+      <Text style={styles.priereReste}>Temps restant {formatDuree(heure.getTime() - maintenant.getTime())}</Text>
+    </Pressable>
+  );
+}
+
+function EnTete() {
+  return (
+    <View style={styles.enTete}>
+      <Logo />
+      <Pressable
+        onPress={() => router.push('/reglages/notifications')}
+        style={styles.cloche}
+        accessibilityRole="button"
+        accessibilityLabel="Notifications">
+        <Ionicons name="notifications-outline" size={20} color={Colors.emerald} />
       </Pressable>
-    </Link>
+    </View>
   );
 }
 
@@ -108,11 +133,12 @@ export default function AccueilScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
+      <Rosace />
       <ScrollView
         contentContainerStyle={styles.contenu}
         refreshControl={<RefreshControl refreshing={chargement && publications.length > 0} onRefresh={actualiser} />}>
         <View style={styles.haut}>
-          <Logo />
+          <EnTete />
           <PrayerBanner />
           <Raccourcis />
           <HadithDuJour />
@@ -133,20 +159,46 @@ export default function AccueilScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
+  safe: { flex: 1, backgroundColor: Colors.background, overflow: 'hidden' },
   // Les carrousels vont d'un bord à l'autre ; le reste garde la marge de 16.
   contenu: { paddingTop: Spacing.three, paddingBottom: Spacing.five, gap: Spacing.four },
   haut: { gap: Spacing.three, paddingHorizontal: Spacing.three },
   bas: { paddingHorizontal: Spacing.three },
   sectionTitre: { fontFamily: Fonts.semibold, fontSize: 16, color: Colors.text },
 
-  priere: { backgroundColor: Colors.emerald, borderRadius: Radius.lg, padding: Spacing.three + 4, gap: 2 },
-  priereHaut: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: Spacing.two },
-  priereLieu: { fontFamily: Fonts.medium, fontSize: 12, color: Colors.sand },
-  priereDate: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.sand, textTransform: 'capitalize' },
-  priereLabel: { fontFamily: Fonts.medium, fontSize: 14, color: Colors.yellow },
-  priereHeure: { fontFamily: Fonts.bold, fontSize: 40, color: Colors.card, lineHeight: 48 },
-  priereReste: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.sand },
+  enTete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  cloche: {
+    width: 40,
+    height: 40,
+    borderRadius: Radius.pill,
+    backgroundColor: Colors.card,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  priere: { minHeight: 190, paddingTop: Spacing.one, gap: 2 },
+  mosquee: { position: 'absolute', right: -Spacing.three, bottom: -Spacing.two },
+  priereHaut: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: Spacing.three },
+  lieu: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.one + 2,
+    maxWidth: '58%',
+    backgroundColor: Colors.card,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two + 2,
+  },
+  lieuTexte: { fontFamily: Fonts.medium, fontSize: 13, color: Colors.text, flexShrink: 1 },
+  date: { alignItems: 'flex-end' },
+  dateJour: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary },
+  dateSemaine: { fontFamily: Fonts.bold, fontSize: 13, color: Colors.text, textTransform: 'capitalize' },
+  priereLabel: { fontFamily: Fonts.semibold, fontSize: 13, color: Colors.gold },
+  priereHeure: { fontFamily: Fonts.bold, fontSize: 40, lineHeight: 48, color: Colors.emerald },
+  priereReste: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary },
 
   invocation: {
     backgroundColor: Colors.card,
@@ -158,5 +210,5 @@ const styles = StyleSheet.create({
   },
   arabe: { fontFamily: Fonts.arabic, fontSize: 22, lineHeight: 40, color: Colors.emerald, textAlign: 'right', writingDirection: 'rtl' },
   invFr: { fontFamily: Fonts.regular, fontSize: 14, lineHeight: 20, color: Colors.text },
-  invSource: { fontFamily: Fonts.medium, fontSize: 12, color: Colors.orange },
+  invSource: { fontFamily: Fonts.semibold, fontSize: 12, color: Colors.gold },
 });

@@ -92,6 +92,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.one + 2,
   },
-  reessayerTexte: { fontFamily: Fonts.semibold, fontSize: 13, color: Colors.emerald },
+  reessayerTexte: { fontFamily: Fonts.bold, fontSize: 13, color: Colors.onYellow },
   vide: { fontFamily: Fonts.regular, fontSize: 14, color: Colors.textSecondary, textAlign: 'center' },
 });

@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.medium,
     fontSize: 10,
     letterSpacing: 3,
-    color: Colors.orange,
+    color: Colors.gold,
     marginTop: -4,
   },
 });

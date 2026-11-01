@@ -65,9 +65,9 @@ const styles = StyleSheet.create({
   },
   badge: {
     marginTop: Spacing.two,
-    fontFamily: Fonts.medium,
+    fontFamily: Fonts.semibold,
     fontSize: 12,
-    color: Colors.emerald,
+    color: Colors.onYellow,
     backgroundColor: Colors.yellow,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.one,

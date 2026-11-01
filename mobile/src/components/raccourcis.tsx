@@ -14,18 +14,19 @@ type Fonctionnalite = {
   fond: string; // tuile
 };
 
-const VERT = { couleur: Colors.emerald, fond: '#DCEBE3' };
-const JAUNE = { couleur: '#9A6B00', fond: '#FFF1C7' };
-const ORANGE = { couleur: Colors.orange, fond: '#F8E2CC' };
+// Couleurs de la charte : vert émeraude, jaune des actions, sable.
+const VERT = { couleur: Colors.card, fond: Colors.emerald };
+const JAUNE = { couleur: Colors.onYellow, fond: Colors.yellow };
+const SABLE = { couleur: Colors.emerald, fond: Colors.sand };
 
 // Toutes les fonctionnalités ; les 3 premières sont affichées sur l'accueil.
 const FONCTIONNALITES: Fonctionnalite[] = [
   { label: 'Sites', icon: 'globe-outline', href: '/sites', ...VERT },
   { label: 'Tasbih', icon: 'ellipse-outline', href: '/tasbih', ...JAUNE },
-  { label: 'Voyage', icon: 'airplane-outline', href: '/voyage', ...ORANGE },
+  { label: 'Voyage', icon: 'airplane-outline', href: '/voyage', ...SABLE },
   { label: 'Coran', icon: 'book-outline', href: '/coran', ...VERT },
   { label: 'Prières', icon: 'time-outline', href: '/prieres', ...JAUNE },
-  { label: 'Livres', icon: 'library-outline', href: '/livres', ...ORANGE },
+  { label: 'Livres', icon: 'library-outline', href: '/livres', ...SABLE },
   { label: 'Cours', icon: 'play-circle-outline', href: '/livres?onglet=cours', ...VERT },
   { label: 'Réglages', icon: 'settings-outline', href: '/plus', ...JAUNE },
 ];
@@ -95,7 +96,7 @@ const styles = StyleSheet.create({
   carre: {
     width: 64,
     height: 64,
-    borderRadius: 20,
+    borderRadius: Radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
   },

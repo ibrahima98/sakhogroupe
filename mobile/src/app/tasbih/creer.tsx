@@ -123,7 +123,7 @@ export default function CreerTasbihScreen() {
         </View>
 
         <Pressable style={({ pressed }) => [styles.enregistrer, pressed && { opacity: 0.85 }]} onPress={enregistrer}>
-          <Ionicons name="checkmark" size={18} color={Colors.emerald} />
+          <Ionicons name="checkmark" size={18} color={Colors.onYellow} />
           <Text style={styles.enregistrerTexte}>Enregistrer mon tasbih</Text>
         </Pressable>
         <Text style={styles.note}>Vos tasbih enregistrés apparaissent dans « Mes tasbih »</Text>
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
   },
-  apercuLabel: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.orange },
+  apercuLabel: { fontFamily: Fonts.semibold, fontSize: 12, color: Colors.gold },
   apercuTexte: { fontFamily: Fonts.arabic, fontSize: 30, lineHeight: 54, color: Colors.emerald, textAlign: 'center' },
   apercuSens: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary, textAlign: 'center' },
   champ: { gap: Spacing.one + 2 },
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   },
   puceActive: { backgroundColor: Colors.yellow },
   puceTexte: { fontFamily: Fonts.medium, fontSize: 14, color: Colors.text },
-  puceTexteActif: { color: Colors.emerald, fontFamily: Fonts.semibold },
+  puceTexteActif: { color: Colors.onYellow, fontFamily: Fonts.semibold },
   autre: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one, paddingVertical: 0 },
   autreInput: { width: 64, paddingVertical: Spacing.two, fontFamily: Fonts.medium, fontSize: 14, color: Colors.text },
   vibration: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -184,6 +184,6 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
     paddingVertical: Spacing.three,
   },
-  enregistrerTexte: { fontFamily: Fonts.semibold, fontSize: 15, color: Colors.emerald },
+  enregistrerTexte: { fontFamily: Fonts.bold, fontSize: 15, color: Colors.onYellow },
   note: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary, textAlign: 'center' },
 });

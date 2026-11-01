@@ -39,8 +39,8 @@ export default function SitesScreen() {
                   style={[styles.puce, actif && styles.puceActive]}
                   accessibilityRole="tab"
                   accessibilityState={{ selected: actif }}>
-                  <Ionicons name={s.icon} size={15} color={actif ? Colors.card : Colors.emerald} />
-                  <Text style={[styles.puceTexte, actif && { color: Colors.card }]}>{s.nom}</Text>
+                  <Ionicons name={s.icon} size={15} color={actif ? Colors.onYellow : Colors.emerald} />
+                  <Text style={[styles.puceTexte, actif && { color: Colors.onYellow, fontFamily: Fonts.bold }]}>{s.nom}</Text>
                 </Pressable>
               );
             })}
@@ -62,12 +62,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.one + 2,
-    backgroundColor: Colors.card,
+    backgroundColor: Colors.sand,
     borderRadius: Radius.pill,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
   },
-  puceActive: { backgroundColor: Colors.emerald },
+  // Pastille active en jaune, comme la maquette « Nos sites ».
+  puceActive: { backgroundColor: Colors.yellow },
   puceTexte: { fontFamily: Fonts.medium, fontSize: 13, color: Colors.emerald },
   titre: { fontFamily: Fonts.semibold, fontSize: 16, color: Colors.text },
 });

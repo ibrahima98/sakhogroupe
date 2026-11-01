@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-nat
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ChoixLieu } from '@/components/choix-lieu';
+import { Rosace } from '@/components/illustrations';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import {
   formatDuree,
@@ -45,6 +46,7 @@ export default function PrieresScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
+      <Rosace />
       <ScrollView contentContainerStyle={styles.contenu}>
         <View style={styles.entete}>
           <Text style={styles.titrePage}>Heures de prière</Text>
@@ -62,9 +64,9 @@ export default function PrieresScreen() {
               const actif = nom === enEvidence;
               return (
                 <View key={nom} style={[styles.case, actif && styles.caseActive]}>
-                  <Text style={[styles.caseHeure, actif && { color: Colors.orange }]}>{formatHeure(heure)}</Text>
-                  <Ionicons name={ICONES[nom]} size={16} color={actif ? Colors.orange : Colors.emerald} />
-                  <Text style={[styles.caseNom, actif && { color: Colors.orange }]}>{nom}</Text>
+                  <Text style={[styles.caseHeure, actif && { color: Colors.gold }]}>{formatHeure(heure)}</Text>
+                  <Ionicons name={ICONES[nom]} size={16} color={actif ? Colors.gold : Colors.emerald} />
+                  <Text style={[styles.caseNom, actif && { color: Colors.gold }]}>{nom}</Text>
                 </View>
               );
             })}
@@ -122,10 +124,10 @@ export default function PrieresScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
+  safe: { flex: 1, backgroundColor: Colors.background, overflow: 'hidden' },
   contenu: { padding: Spacing.three, gap: Spacing.three, paddingBottom: Spacing.five },
   entete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  titrePage: { fontFamily: Fonts.semibold, fontSize: 20, color: Colors.text },
+  titrePage: { fontFamily: Fonts.bold, fontSize: 20, color: Colors.text },
 
   carte: {
     backgroundColor: Colors.card,

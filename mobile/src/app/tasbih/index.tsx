@@ -21,9 +21,8 @@ import {
   useTasbih,
 } from '@/lib/tasbih';
 
-const OR = '#C8960C';
 const JOUR = { fond: Colors.background, texte: Colors.text, doux: Colors.textSecondary, carte: Colors.card, sable: Colors.sand };
-const NUIT = { fond: '#0B241C', texte: Colors.sand, doux: '#9DB3A8', carte: '#123629', sable: '#1A4434' };
+const NUIT = { fond: '#012018', texte: Colors.sand, doux: Colors.textSecondary, carte: Colors.emeraldDeep, sable: Colors.emerald };
 
 function vibrer(type: 'compte' | 'cible') {
   if (Platform.OS === 'web') return;
@@ -97,7 +96,7 @@ export default function TasbihScreen() {
             <Ionicons name="chevron-down" size={14} color={c.texte} />
           </Pressable>
           <Pressable style={styles.creer} onPress={() => router.push('/tasbih/creer')}>
-            <Ionicons name="add" size={16} color={Colors.emerald} />
+            <Ionicons name="add" size={16} color={Colors.onYellow} />
             <Text style={styles.creerTexte}>Créer</Text>
           </Pressable>
         </View>
@@ -133,7 +132,7 @@ export default function TasbihScreen() {
           )}
         </Pressable>
 
-        <Text style={[styles.message, { color: etat.nuit ? Colors.yellow : Colors.orange }]}>{message ?? ' '}</Text>
+        <Text style={[styles.message, { color: etat.nuit ? Colors.yellow : Colors.gold }]}>{message ?? ' '}</Text>
 
         <View style={[styles.actions, { backgroundColor: c.carte, borderColor: c.sable }]}>
           <Action icon="refresh" label="Réinitialiser" couleur={c.texte} onPress={reinitialiser} />
@@ -210,7 +209,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
     paddingHorizontal: Spacing.three,
   },
-  creerTexte: { fontFamily: Fonts.semibold, fontSize: 13, color: Colors.emerald },
+  creerTexte: { fontFamily: Fonts.bold, fontSize: 13, color: Colors.onYellow },
   infos: { flexDirection: 'row', justifyContent: 'space-between' },
   info: { fontFamily: Fonts.regular, fontSize: 13 },
   dhikr: { fontFamily: Fonts.arabic, fontSize: 40, lineHeight: 72, textAlign: 'center' },
@@ -225,10 +224,10 @@ const styles = StyleSheet.create({
   minuteurTexte: { fontFamily: Fonts.medium, fontSize: 15 },
   compteurLabel: { fontFamily: Fonts.medium, fontSize: 18, textAlign: 'center', marginTop: Spacing.two },
   compteur: {
-    fontFamily: Fonts.bold,
-    fontSize: 104,
-    lineHeight: 120,
-    color: OR,
+    fontFamily: Fonts.extrabold,
+    fontSize: 112,
+    lineHeight: 128,
+    color: Colors.goldCounter,
     textAlign: 'center',
     fontVariant: ['tabular-nums'],
   },

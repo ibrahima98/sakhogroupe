@@ -42,7 +42,7 @@ export default function PublicationsScreen() {
                 style={[styles.puce, actif && styles.puceActive]}
                 accessibilityRole="tab"
                 accessibilityState={{ selected: actif }}>
-                <Text style={[styles.puceTexte, actif && { color: Colors.card }]}>{f.label}</Text>
+                <Text style={[styles.puceTexte, actif && { color: Colors.onYellow, fontFamily: Fonts.bold }]}>{f.label}</Text>
               </Pressable>
             );
           })}
@@ -55,11 +55,12 @@ export default function PublicationsScreen() {
 const styles = StyleSheet.create({
   puces: { gap: Spacing.two },
   puce: {
-    backgroundColor: Colors.card,
+    backgroundColor: Colors.sand,
     borderRadius: Radius.pill,
     paddingHorizontal: Spacing.three + 2,
     paddingVertical: Spacing.two,
   },
-  puceActive: { backgroundColor: Colors.emerald },
+  // Pastille active en jaune, comme la maquette « Nos sites ».
+  puceActive: { backgroundColor: Colors.yellow },
   puceTexte: { fontFamily: Fonts.medium, fontSize: 13, color: Colors.emerald },
 });
