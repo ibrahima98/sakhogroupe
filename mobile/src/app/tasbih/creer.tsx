@@ -1,17 +1,25 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { type ComponentProps, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { CIBLES, creerTasbih } from '@/lib/tasbih';
+import { pageLecture } from '@/lib/mise-en-page';
 
 const MAX_CIBLE = 100_000;
 
-function Champ({
-  label,
-  ...props
-}: { label: string } & ComponentProps<typeof TextInput>) {
+function Champ({ label, ...props }: { label: string } & ComponentProps<typeof TextInput>) {
   return (
     <View style={styles.champ}>
       <Text style={styles.label}>{label}</Text>
@@ -50,7 +58,10 @@ export default function CreerTasbihScreen() {
 
   return (
     <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={[styles.contenu, pageLecture]}
+        keyboardShouldPersistTaps="handled">
         <View style={styles.apercu}>
           <Text style={styles.apercuLabel}>Aperçu</Text>
           <Text style={styles.apercuTexte}>{texte.trim() || 'سُبْحَانَ ٱللَّهِ'}</Text>
@@ -62,7 +73,13 @@ export default function CreerTasbihScreen() {
           </Text>
         </View>
 
-        <Champ label="Nom du tasbih" placeholder="Mon tasbih du matin" value={nom} onChangeText={setNom} maxLength={40} />
+        <Champ
+          label="Nom du tasbih"
+          placeholder="Mon tasbih du matin"
+          value={nom}
+          onChangeText={setNom}
+          maxLength={40}
+        />
         {tente && erreurs.nom && <Text style={styles.erreur}>{erreurs.nom}</Text>}
 
         <Champ
@@ -74,7 +91,13 @@ export default function CreerTasbihScreen() {
         />
         {tente && erreurs.texte && <Text style={styles.erreur}>{erreurs.texte}</Text>}
 
-        <Champ label="Sens / traduction (facultatif)" placeholder="Gloire à Allah" value={sens} onChangeText={setSens} maxLength={200} />
+        <Champ
+          label="Sens / traduction (facultatif)"
+          placeholder="Gloire à Allah"
+          value={sens}
+          onChangeText={setSens}
+          maxLength={200}
+        />
 
         <View style={styles.champ}>
           <Text style={styles.label}>Nombre de répétitions</Text>

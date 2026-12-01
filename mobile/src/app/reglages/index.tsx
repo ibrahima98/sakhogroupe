@@ -6,6 +6,7 @@ import { Icone, type NomIcone } from '@/components/icone';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { METHODES } from '@/lib/prayer';
 import { usePreferences } from '@/lib/preferences';
+import { pageLecture } from '@/lib/mise-en-page';
 
 type Ligne = { label: string; detail?: string; icon?: NomIcone; href: Href };
 
@@ -21,11 +22,16 @@ export default function PreferencesScreen() {
       icon: 'heures_priere',
       href: '/reglages/methode-priere',
     },
-    { label: 'Notifications', detail: `${actifs} rappel${actifs > 1 ? 's' : ''} sur 5`, icon: 'notifications', href: '/reglages/notifications' },
+    {
+      label: 'Notifications',
+      detail: `${actifs} rappel${actifs > 1 ? 's' : ''} sur 5`,
+      icon: 'notifications',
+      href: '/reglages/notifications',
+    },
   ];
 
   return (
-    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={[styles.contenu, pageLecture]}>
       <View style={styles.carte}>
         {lignes.map((l) => (
           <Pressable
@@ -33,7 +39,11 @@ export default function PreferencesScreen() {
             onPress={() => router.push(l.href)}
             style={({ pressed }) => [styles.ligne, pressed && { backgroundColor: Colors.background }]}
             accessibilityRole="button">
-            {l.icon ? <Icone nom={l.icon} taille={22} /> : <Ionicons name="language-outline" size={22} color={Colors.emerald} />}
+            {l.icon ? (
+              <Icone nom={l.icon} taille={22} />
+            ) : (
+              <Ionicons name="language-outline" size={22} color={Colors.emerald} />
+            )}
             <View style={{ flex: 1 }}>
               <Text style={styles.label}>{l.label}</Text>
               {l.detail && <Text style={styles.detail}>{l.detail}</Text>}

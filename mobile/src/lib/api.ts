@@ -43,6 +43,8 @@ async function tentative<T>(url: string): Promise<T> {
 /** GET sur l'API Vercel (dossier api/ du projet), avec jusqu'à 3 tentatives. */
 export async function apiGet<T>(chemin: string, params: Record<string, string | number | undefined> = {}): Promise<T> {
   if (!API_URL) throw new Error('Serveur non configuré (EXPO_PUBLIC_API_URL manquant).');
+  // MASVS-NETWORK : en production, l'API n'est appelée qu'en https.
+  if (!__DEV__ && !API_URL.startsWith('https://')) throw new Error('Adresse du serveur non sécurisée.');
   const url = new URL(chemin, API_URL);
   for (const [cle, valeur] of Object.entries(params)) {
     if (valeur !== undefined) url.searchParams.set(cle, String(valeur));
@@ -83,26 +85,38 @@ async function chargerAvecCache<T>(cle: string): Promise<EtatApi<T>> {
   }
 }
 
+/** Réponse paginée de l'API (livres, publications…). */
+export type Paginee<T> = { elements: T[]; total: number; page: number; par_page: number; pages: number };
+
 /** Charge une route de l'API avec mémoire hors ligne et actualisation manuelle. */
 export function useApi<T>(chemin: string, params: Params = {}) {
   // Clé stable : un objet recréé à chaque rendu ne doit pas relancer le chargement.
   const cle = JSON.stringify({ chemin, params });
-  const [etat, setEtat] = useState<EtatApi<T>>({ donnees: null, chargement: true, erreur: null, depuisCache: false });
+  const [etat, setEtat] = useState<EtatApi<T> & { cle: string }>({
+    donnees: null,
+    chargement: true,
+    erreur: null,
+    depuisCache: false,
+    cle,
+  });
 
   const actualiser = useCallback(async () => {
     setEtat((e) => ({ ...e, chargement: true, erreur: null }));
-    setEtat(await chargerAvecCache<T>(cle));
+    setEtat({ ...(await chargerAvecCache<T>(cle)), cle });
   }, [cle]);
 
   useEffect(() => {
     let annule = false;
     chargerAvecCache<T>(cle).then((nouvelEtat) => {
-      if (!annule) setEtat(nouvelEtat);
+      if (!annule) setEtat({ ...nouvelEtat, cle });
     });
     return () => {
       annule = true;
     };
   }, [cle]);
 
-  return { ...etat, actualiser };
+  const { cle: cleChargee, ...reste } = etat;
+  // Autre page ou autre filtre demandé : les données affichées sont celles de la requête précédente.
+  const perimees = cleChargee !== cle;
+  return { ...reste, chargement: reste.chargement || perimees, perimees, actualiser };
 }

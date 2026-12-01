@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
+import { pageLecture } from '@/lib/mise-en-page';
 
 // Brouillon de politique de confidentialité : à faire relire et valider par SAKHO GROUP
 // avant la publication sur Google Play et l'App Store.
@@ -34,7 +35,7 @@ const SECTIONS = [
 
 export default function ConfidentialiteScreen() {
   return (
-    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={[styles.contenu, pageLecture]}>
       {SECTIONS.map((s) => (
         <View key={s.titre} style={styles.carte}>
           <Text style={styles.titre}>{s.titre}</Text>

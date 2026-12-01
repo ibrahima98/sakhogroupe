@@ -17,7 +17,7 @@ import {
   sourate,
   useLectureCoran,
 } from '@/lib/coran';
-import { PALIERS, useMiseEnPage } from '@/lib/mise-en-page';
+import { blocControles, PALIERS, useMiseEnPage } from '@/lib/mise-en-page';
 
 type Onglet = 'sourate' | 'juz' | 'page' | 'favoris';
 const ONGLETS: { id: Onglet; label: string; recherche: string }[] = [
@@ -77,44 +77,48 @@ export default function CoranScreen() {
         </Pressable>
       </View>
 
-      {rechercheOuverte && (
-        <View style={styles.recherche}>
-          <Icone nom="recherche" taille={18} couleur={Colors.textSecondary} />
-          <TextInput
-            value={recherche}
-            onChangeText={(t) => setRecherche(t.slice(0, 40))}
-            placeholder={ONGLETS.find((o) => o.id === onglet)?.recherche}
-            placeholderTextColor={Colors.textSecondary}
-            style={styles.champ}
-            autoFocus
-            autoCorrect={false}
-            autoCapitalize="none"
-            returnKeyType="search"
-            keyboardType={onglet === 'juz' || onglet === 'page' ? 'number-pad' : 'default'}
-            accessibilityLabel="Recherche"
-          />
-        </View>
-      )}
+      <View style={[styles.controles, blocControles]}>
+        {rechercheOuverte && (
+          <View style={styles.recherche}>
+            <Icone nom="recherche" taille={18} couleur={Colors.textSecondary} />
+            <TextInput
+              value={recherche}
+              onChangeText={(t) => setRecherche(t.slice(0, 40))}
+              placeholder={ONGLETS.find((o) => o.id === onglet)?.recherche}
+              placeholderTextColor={Colors.textSecondary}
+              style={styles.champ}
+              autoFocus
+              autoCorrect={false}
+              autoCapitalize="none"
+              returnKeyType="search"
+              keyboardType={onglet === 'juz' || onglet === 'page' ? 'number-pad' : 'default'}
+              accessibilityLabel="Recherche"
+            />
+          </View>
+        )}
 
-      {/* Quatre onglets répartis sur la largeur : toujours visibles, même sur petit téléphone. */}
-      <View style={styles.onglets} role="tablist">
-        {ONGLETS.map(({ id, label }) => {
-          const actif = id === onglet;
-          return (
-            <Pressable
-              key={id}
-              onPress={() => changerOnglet(id)}
-              style={[styles.onglet, actif && styles.ongletActif]}
-              role="tab"
-              accessibilityState={{ selected: actif }}>
-              <Text style={[styles.ongletTexte, actif && styles.ongletTexteActif]} numberOfLines={1}>
-                {label}
-              </Text>
-            </Pressable>
-          );
-        })}
+        {/* Quatre onglets répartis sur la largeur : toujours visibles, même sur petit téléphone. */}
+        <View style={styles.onglets} role="tablist">
+          {ONGLETS.map(({ id, label }) => {
+            const actif = id === onglet;
+            return (
+              <Pressable
+                key={id}
+                onPress={() => changerOnglet(id)}
+                style={[styles.onglet, actif && styles.ongletActif]}
+                role="tab"
+                accessibilityState={{ selected: actif }}>
+                <Text style={[styles.ongletTexte, actif && styles.ongletTexteActif]} numberOfLines={1}>
+                  {label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Text style={[styles.sousTitre, largeur >= PALIERS.moyen && styles.centre]}>
+          {NB_SOURATES} sourates · lecture et version audio
+        </Text>
       </View>
-      <Text style={styles.sousTitre}>{NB_SOURATES} sourates · lecture et version audio</Text>
     </View>
   );
 
@@ -315,7 +319,9 @@ const styles = StyleSheet.create({
     height: 44,
   },
   champ: { flex: 1, fontFamily: Fonts.regular, fontSize: 15, color: Colors.text, paddingVertical: 0 },
-  onglets: { flexDirection: 'row', gap: Spacing.two, maxWidth: 520 },
+  controles: { gap: Spacing.three },
+  centre: { textAlign: 'center' },
+  onglets: { flexDirection: 'row', gap: Spacing.two },
   onglet: {
     flex: 1,
     alignItems: 'center',

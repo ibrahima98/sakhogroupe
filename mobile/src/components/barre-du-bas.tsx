@@ -18,7 +18,16 @@ const ICONES: Record<string, NomIcone> = {
  */
 export function BarreDuBas({ state, descriptors, emitter, navigateToTab, insets }: BottomTabBarProps) {
   return (
-    <View style={[styles.barre, { paddingBottom: Math.max(insets.bottom, Spacing.two) }]} role="tablist">
+    <View
+      style={[
+        styles.barre,
+        {
+          paddingBottom: Math.max(insets.bottom, Spacing.two),
+          paddingLeft: insets.left + Spacing.two,
+          paddingRight: insets.right + Spacing.two,
+        },
+      ]}
+      role="tablist">
       {state.routes.map((route, index) => {
         const actif = index === state.index;
         const { options } = descriptors[route.key];
@@ -58,12 +67,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     backgroundColor: Colors.card,
     paddingTop: Spacing.two + 2,
-    paddingHorizontal: Spacing.two,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: Colors.border,
   },
   onglet: { alignItems: 'center' },
-  contenu: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, height: 42, paddingHorizontal: Spacing.three + 2 },
+  contenu: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    height: 42,
+    paddingHorizontal: Spacing.three + 2,
+  },
   pilule: { backgroundColor: Colors.emerald, borderRadius: 21 },
   // Référence : nom de l'onglet actif en jaune et en gras, comme son icône.
   texte: { fontFamily: Fonts.bold, fontSize: 14, color: Colors.yellow },

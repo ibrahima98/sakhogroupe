@@ -3,12 +3,13 @@ import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FeuilleSable } from '@/components/feuille-sable';
 import { Icone, estNomIcone, type NomIcone } from '@/components/icone';
 import { Rosace } from '@/components/illustrations';
 import { Colors, Fonts, Spacing } from '@/constants/theme';
+import { PALIERS, useMiseEnPage } from '@/lib/mise-en-page';
 
 type Item = {
   label: string;
@@ -28,11 +29,11 @@ const ITEMS: Item[] = [
   { label: 'Espace administrateur', icon: 'lock-closed-outline', href: '/reglages/admin' },
 ];
 
-function Tuile({ item }: { item: Item }) {
+function Tuile({ item, largeur }: { item: Item; largeur: number }) {
   return (
     <Pressable
       onPress={() => router.push(item.href)}
-      style={({ pressed }) => [styles.tuile, pressed && styles.presse]}
+      style={({ pressed }) => [styles.tuile, { width: largeur }, pressed && styles.presse]}
       accessibilityRole="button"
       accessibilityLabel={item.label}>
       {/* Charte : icône jaune dans la pastille vert foncé. */}
@@ -51,6 +52,13 @@ function Tuile({ item }: { item: Item }) {
 }
 
 export default function PlusScreen() {
+  const { largeur: ecran, marge } = useMiseEnPage();
+  const { left, right } = useSafeAreaInsets();
+  // 3 colonnes sur téléphone, 4 ou 5 sur tablette ; largeur exacte pour des tuiles égales.
+  const colonnes = ecran >= PALIERS.large ? 5 : ecran >= PALIERS.moyen ? 4 : 3;
+  const disponible = ecran - left - right - 2 * marge;
+  const largeurTuile = Math.floor((disponible - ECART * (colonnes - 1)) / colonnes);
+
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <Rosace />
@@ -68,11 +76,11 @@ export default function PlusScreen() {
           <Text style={styles.sousTitre}>Plus de fonctionnalités</Text>
         </View>
 
-        <FeuilleSable style={styles.feuille}>
+        <FeuilleSable style={[styles.feuille, { paddingHorizontal: marge }]}>
           <View style={styles.poignee} />
           <View style={styles.grille}>
             {ITEMS.map((item) => (
-              <Tuile key={item.label} item={item} />
+              <Tuile key={item.label} item={item} largeur={largeurTuile} />
             ))}
           </View>
         </FeuilleSable>
@@ -100,11 +108,10 @@ const styles = StyleSheet.create({
   logoImage: { width: 88, height: 123 },
   titre: { fontFamily: Fonts.bold, fontSize: 22, color: Colors.emerald },
   sousTitre: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.text },
-  feuille: { paddingTop: Spacing.three, paddingHorizontal: Spacing.three + 2, gap: Spacing.three },
+  feuille: { paddingTop: Spacing.three, gap: Spacing.three },
   poignee: { alignSelf: 'center', width: 44, height: 4, borderRadius: 2, backgroundColor: Colors.card, opacity: 0.8 },
   grille: { flexDirection: 'row', flexWrap: 'wrap', gap: ECART },
   tuile: {
-    width: '31.8%',
     minHeight: 100,
     backgroundColor: Colors.card,
     borderRadius: 22,

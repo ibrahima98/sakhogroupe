@@ -72,6 +72,19 @@ create table if not exists livres (
   updated_at timestamptz not null default now()
 );
 
+-- Fiche du livre affichée dans l'app. `slug` identifie les livres importés par scripts/livres.ts.
+alter table livres add column if not exists slug text unique;
+alter table livres add column if not exists titre_arabe text;
+alter table livres add column if not exists description text;
+alter table livres add column if not exists langues text[] not null default '{}';
+alter table livres add column if not exists taille integer;      -- octets du PDF
+alter table livres add column if not exists ordre integer not null default 0;
+
+-- Recherche de livres sans tenir compte des accents (« hasbuna » trouve « Ḥasbunā »).
+create extension if not exists unaccent;
+
+create index if not exists livres_statut_ordre_idx on livres (statut, ordre, created_at desc);
+
 create table if not exists cours (
   id uuid primary key default gen_random_uuid(),
   nom text not null,

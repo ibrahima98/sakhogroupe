@@ -31,11 +31,12 @@ const TRACES = {
       <Path d="M8 9h8M8 13h8M8 17h5" />
     </>
   ),
+  // Dessinée pour l'application (hors jeu de la charte) : le Coran ouvert sur son support en X (rahla).
   coran: (c) => (
     <>
-      <Path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5z" />
-      <Path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z" />
-      <Path d="M7 8h2M15 8h2M7 11h2M15 11h2" />
+      <Path d="M12 6.6C10 5 7 4.5 3.5 5v8.6c3.5-.5 6.5 0 8.5 1.6 2-1.6 5-2.1 8.5-1.6V5C17 4.5 14 5 12 6.6z" />
+      <Path d="M12 6.6v8.6" />
+      <Path d="M5.5 15.6L17.5 21M18.5 15.6L6.5 21" />
     </>
   ),
   document: (c) => (

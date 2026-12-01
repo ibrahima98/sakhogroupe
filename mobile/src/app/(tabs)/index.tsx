@@ -12,6 +12,7 @@ import { useOuvrirPublication } from '@/components/ouvrir-publication';
 import { Raccourcis } from '@/components/raccourcis';
 import { SectionCarrousel } from '@/components/section-carrousel';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
+import { useMiseEnPage } from '@/lib/mise-en-page';
 import { formatDuree, formatHeure, prochainePriere, useMaintenant } from '@/lib/prayer';
 import { usePreferences } from '@/lib/preferences';
 import { usePublications } from '@/lib/publications';
@@ -21,13 +22,25 @@ function PrayerBanner() {
   const maintenant = useMaintenant();
   const { methodePriere, lieu } = usePreferences();
   const { nom, heure } = prochainePriere(lieu, maintenant, methodePriere);
+  const { tablette } = useMiseEnPage();
+  const largeurMosquee = tablette ? 210 : 150;
+  // Proportions de l'illustration (148 × 142).
+  const hauteurMosquee = (largeurMosquee * 142) / 148;
   const jour = maintenant.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   const semaine = maintenant.toLocaleDateString('fr-FR', { weekday: 'long' });
 
   return (
-    <Pressable onPress={() => router.push('/prieres')} style={styles.priere} accessibilityRole="button">
-      <View style={styles.mosquee} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Mosquee largeur={150} />
+    // La hauteur suit celle de la mosquée pour qu'elle ne touche jamais la date (tablette).
+    <Pressable
+      onPress={() => router.push('/prieres')}
+      style={[styles.priere, { minHeight: hauteurMosquee + Spacing.five }]}
+      accessibilityRole="button">
+      <View
+        style={styles.mosquee}
+        pointerEvents="none"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants">
+        <Mosquee largeur={largeurMosquee} />
       </View>
       <View style={styles.priereHaut}>
         <View style={styles.lieu}>
@@ -68,6 +81,7 @@ export default function AccueilScreen() {
   const etat = usePublications({ limite: 50 });
   const { publications, chargement, erreur, depuisCache, actualiser } = etat;
   const { ouvrir, visionneuse } = useOuvrirPublication();
+  const { marge } = useMiseEnPage();
 
   const sections = [
     {
@@ -101,14 +115,14 @@ export default function AccueilScreen() {
       <ScrollView
         contentContainerStyle={styles.contenu}
         refreshControl={<RefreshControl refreshing={chargement && publications.length > 0} onRefresh={actualiser} />}>
-        <View style={styles.haut}>
+        <View style={[styles.haut, { paddingHorizontal: marge }]}>
           <EnTete />
           <PrayerBanner />
         </View>
 
         {/* Référence : tout le bas de l'accueil sur la feuille sable. */}
         <FeuilleSable>
-          <View style={styles.bloc}>
+          <View style={[styles.bloc, { paddingHorizontal: marge }]}>
             <Text style={styles.sectionTitre}>Toutes les fonctionnalités</Text>
             <Raccourcis />
             <InvocationDuJour />
@@ -128,8 +142,8 @@ export default function AccueilScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.background },
   contenu: { flexGrow: 1, paddingTop: Spacing.two },
-  haut: { gap: Spacing.three, paddingHorizontal: Spacing.three + 6 },
-  bloc: { gap: Spacing.three, paddingHorizontal: Spacing.three + 6 },
+  haut: { gap: Spacing.three },
+  bloc: { gap: Spacing.three },
   sectionTitre: { fontFamily: Fonts.bold, fontSize: 20, color: Colors.emerald },
 
   enTete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -143,15 +157,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  priere: { minHeight: 200, gap: Spacing.one },
+  priere: { gap: Spacing.one },
   // La mosquée repose sur le bord de la feuille sable, comme dans la référence.
   mosquee: { position: 'absolute', right: -Spacing.three - 6, bottom: 0 },
-  priereHaut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Spacing.two },
+  priereHaut: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: Spacing.two,
+  },
   lieu: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two + 2,
     width: '62%',
+    maxWidth: 420,
     height: 48,
     backgroundColor: Colors.card,
     borderWidth: 1,

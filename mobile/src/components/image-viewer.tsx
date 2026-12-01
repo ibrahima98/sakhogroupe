@@ -20,9 +20,7 @@ export function ImageViewer({ publication, onClose, onOpenSite }: Props) {
         <Pressable onPress={onClose} style={styles.fermer} accessibilityLabel="Fermer" hitSlop={12}>
           <Ionicons name="close" size={28} color={Colors.card} />
         </Pressable>
-        {publication?.affiche && (
-          <Image source={publication.affiche} style={styles.image} contentFit="contain" />
-        )}
+        {publication?.affiche && <Image source={publication.affiche} style={styles.image} contentFit="contain" />}
         {publication && (
           <View style={styles.bas}>
             <Text style={styles.titre}>{publication.titre}</Text>

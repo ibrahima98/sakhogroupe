@@ -1,9 +1,9 @@
-import * as WebBrowser from 'expo-web-browser';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icone, type NomIcone } from '@/components/icone';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import type { FicheSite, SiteInfo } from '@/lib/sites';
+import { appeler, ecrire, ouvrirLien } from '@/lib/liens';
 
 type Props = {
   site: SiteInfo;
@@ -50,7 +50,7 @@ export function FicheSiteCarte({ site, fiche }: Props) {
           </Text>
         </View>
         <Pressable
-          onPress={() => WebBrowser.openBrowserAsync(site.url)}
+          onPress={() => ouvrirLien(site.url)}
           style={({ pressed }) => [styles.ouvrir, pressed && styles.presse]}
           accessibilityRole="link">
           <Text style={styles.ouvrirTexte}>Ouvrir le site</Text>
@@ -61,14 +61,8 @@ export function FicheSiteCarte({ site, fiche }: Props) {
       </Text>
       {(telephone || email) && (
         <View style={styles.actions}>
-          {telephone && (
-            <Action
-              icon="appeler"
-              label={telephone}
-              onPress={() => Linking.openURL(`tel:${telephone.replace(/[^\d+]/g, '')}`)}
-            />
-          )}
-          {email && <Action icon="email" label="E-mail" onPress={() => Linking.openURL(`mailto:${email}`)} />}
+          {telephone && <Action icon="appeler" label={telephone} onPress={() => appeler(telephone)} />}
+          {email && <Action icon="email" label="E-mail" onPress={() => ecrire(email)} />}
         </View>
       )}
     </View>

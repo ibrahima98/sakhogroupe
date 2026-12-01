@@ -75,14 +75,14 @@ export function decoderEntites(texte: string): string {
 }
 
 export function nettoyerTitre(html: string): string {
-  const texte = decoderEntites(html.replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim();
+  const texte = decoderEntites(html.replace(/<[^>]*>/g, ''))
+    .replace(/\s+/g, ' ')
+    .trim();
   return texte.length <= MAX_TITRE ? texte : texte.slice(0, MAX_TITRE - 1).trimEnd() + '…';
 }
 
 /** Cherche une vidéo dans un contenu HTML : YouTube d'abord, puis fichier mp4. */
-export function trouverVideo(
-  html: string,
-): { id: string; media_url: string; affiche: string | null } | null {
+export function trouverVideo(html: string): { id: string; media_url: string; affiche: string | null } | null {
   const yt = html.match(
     /(?:youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/,
   );
@@ -154,10 +154,7 @@ type WpPost = {
 
 async function postsWordpress(site: Site): Promise<WpPost[]> {
   const params = `per_page=${NB_PUBLICATIONS}&_embed=wp:featuredmedia`;
-  const urls = [
-    `${site.url}/wp-json/wp/v2/posts?${params}`,
-    `${site.url}/?rest_route=/wp/v2/posts&${params}`,
-  ];
+  const urls = [`${site.url}/wp-json/wp/v2/posts?${params}`, `${site.url}/?rest_route=/wp/v2/posts&${params}`];
   let derniereErreur: unknown;
   for (const url of urls) {
     try {
@@ -231,7 +228,9 @@ export function lireAccueilMoodle(html: string, site: Site, maintenant = new Dat
   }
 
   // Autres thèmes (« klassroom ») : simples liens vers les cours.
-  for (const m of html.matchAll(/<a[^>]*href="(https?:\/\/[^"]+\/course\/view\.php\?id=(\d+))"[^>]*>([\s\S]*?)<\/a>/g)) {
+  for (const m of html.matchAll(
+    /<a[^>]*href="(https?:\/\/[^"]+\/course\/view\.php\?id=(\d+))"[^>]*>([\s\S]*?)<\/a>/g,
+  )) {
     const titre = nettoyerTitre(m[3]);
     if (cours.has(m[2]) || !titre || m[2] === '1') continue;
     cours.set(m[2], {
@@ -370,11 +369,28 @@ const ADAPTATEURS: Record<string, (site: Site) => Promise<Publication[]>> = {
   auto: adaptateurAuto,
 };
 
+/**
+ * Lien sûr venant d'un site tiers : https uniquement (http est converti), tout autre
+ * schéma (javascript:, data:, intent:…) est rejeté. OWASP MASVS-NETWORK / MASVS-PLATFORM.
+ */
+export function urlSure(brut: string | null | undefined): string | null {
+  if (!brut) return null;
+  try {
+    const url = new URL(brut.trim());
+    if (url.protocol === 'http:') url.protocol = 'https:';
+    return url.protocol === 'https:' && url.hostname ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function recupererPublications(site: Site): Promise<Publication[]> {
   const adaptateur = ADAPTATEURS[site.adaptateur];
   if (!adaptateur) throw new AdaptateurErreur(`Adaptateur inconnu : ${site.adaptateur}`);
-  // On garde seulement les publications utilisables par la carte (titre, lien, date valide).
-  return (await adaptateur(site)).filter(
-    (p) => p.titre && p.url && !Number.isNaN(Date.parse(p.date)),
+  return (
+    (await adaptateur(site))
+      .map((p) => ({ ...p, url: urlSure(p.url) ?? '', affiche: urlSure(p.affiche), media_url: urlSure(p.media_url) }))
+      // On garde seulement les publications utilisables par la carte (titre, lien sûr, date valide).
+      .filter((p) => p.titre && p.url && !Number.isNaN(Date.parse(p.date)))
   );
 }

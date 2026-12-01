@@ -1,4 +1,4 @@
-import { useApi } from '@/lib/api';
+import { type Paginee, useApi } from '@/lib/api';
 
 export type Rubrique = 'actualite' | 'cours' | 'voyage';
 
@@ -22,6 +22,29 @@ type Options = { site?: string; rubriques?: Rubrique[]; type?: Publication['type
 export function usePublications({ site, rubriques, type, limite = 20 }: Options = {}) {
   const etat = useApi<Publication[]>('/api/publications', { site, rubrique: rubriques?.join(','), type, limite });
   return { ...etat, publications: etat.donnees ?? [] };
+}
+
+/** Liste complète, page par page (écrans Publications, Cours, Voyage). */
+export function usePublicationsPaginees({
+  site,
+  rubriques,
+  type,
+  page,
+  parPage,
+}: Omit<Options, 'limite'> & { page: number; parPage: number }) {
+  const etat = useApi<Paginee<Publication>>('/api/publications', {
+    site,
+    rubrique: rubriques?.join(','),
+    type,
+    page,
+    par_page: parPage,
+  });
+  return {
+    ...etat,
+    publications: etat.donnees?.elements ?? [],
+    total: etat.donnees?.total ?? 0,
+    pages: etat.donnees?.pages ?? 1,
+  };
 }
 
 const NOMS_SITES: Record<string, string> = {

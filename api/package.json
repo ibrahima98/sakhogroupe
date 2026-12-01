@@ -6,10 +6,10 @@
     "typecheck": "tsc --noEmit",
     "migrate": "tsx --env-file=.env scripts/migrate.ts",
     "sync": "tsx --env-file=.env scripts/sync.ts",
-    "dev": "tsx --env-file=.env scripts/dev.ts"
+    "dev": "tsx --env-file=.env scripts/dev.ts",
+    "livres": "tsx --env-file=.env scripts/livres.ts"
   },
   "dependencies": {
-    "@vercel/functions": "^3.10.5",
     "postgres": "^4.0.0"
   },
   "devDependencies": {

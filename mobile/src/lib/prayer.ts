@@ -34,15 +34,7 @@ export const NOMS_ARABES: Record<NomPriere, string> = {
 };
 
 export type MethodeCalcul =
-  | 'MuslimWorldLeague'
-  | 'Egyptian'
-  | 'Karachi'
-  | 'UmmAlQura'
-  | 'Dubai'
-  | 'Qatar'
-  | 'Kuwait'
-  | 'NorthAmerica'
-  | 'Turkey';
+  'MuslimWorldLeague' | 'Egyptian' | 'Karachi' | 'UmmAlQura' | 'Dubai' | 'Qatar' | 'Kuwait' | 'NorthAmerica' | 'Turkey';
 
 // « Ligue islamique mondiale » par défaut : méthode affichée dans les maquettes.
 export const METHODES: { id: MethodeCalcul; nom: string; details: string }[] = [

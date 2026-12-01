@@ -6,6 +6,7 @@ import { FicheSiteCarte } from '@/components/fiche-site';
 import { ListePublications } from '@/components/liste-publications';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { usePublications } from '@/lib/publications';
+import { rangeeCentree, useMiseEnPage } from '@/lib/mise-en-page';
 import { SITES, useFichesSites } from '@/lib/sites';
 
 /** Les 5 sites : fiche de présentation et 3 dernières publications du site choisi. */
@@ -14,6 +15,7 @@ export default function SitesScreen() {
   const site = SITES.find((s) => s.slug === slug) ?? SITES[0];
   const etat = usePublications({ site: slug, limite: 3 });
   const fiches = useFichesSites();
+  const { marge } = useMiseEnPage();
   const fiche = fiches.donnees?.find((f) => f.slug === slug);
 
   const choisir = (nouveau: string) => {
@@ -29,7 +31,11 @@ export default function SitesScreen() {
       entete={
         <View style={styles.entete}>
           {/* Référence : une rangée défilante ; la suivante dépasse pour inviter à faire glisser. */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.puces} style={styles.rangee}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={[styles.puces, rangeeCentree, { paddingHorizontal: marge }]}
+            style={{ marginHorizontal: -marge }}>
             {SITES.map((s) => {
               const actif = s.slug === slug;
               return (
@@ -39,7 +45,9 @@ export default function SitesScreen() {
                   style={[styles.puce, actif && styles.puceActive]}
                   accessibilityRole="tab"
                   accessibilityState={{ selected: actif }}>
-                  <Text style={[styles.puceTexte, actif && { color: Colors.onYellow, fontFamily: Fonts.bold }]}>{s.nom}</Text>
+                  <Text style={[styles.puceTexte, actif && { color: Colors.onYellow, fontFamily: Fonts.bold }]}>
+                    {s.nom}
+                  </Text>
                 </Pressable>
               );
             })}
@@ -55,8 +63,7 @@ export default function SitesScreen() {
 const styles = StyleSheet.create({
   entete: { gap: Spacing.three },
   // La rangée va d'un bord à l'autre de l'écran.
-  rangee: { marginHorizontal: -(Spacing.three + 6) },
-  puces: { gap: Spacing.two, paddingHorizontal: Spacing.three + 6 },
+  puces: { gap: Spacing.two },
   puce: {
     backgroundColor: Colors.sand,
     borderRadius: Radius.pill,

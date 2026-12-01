@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { OptionRow } from '@/components/option-row';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
+import { pageLecture } from '@/lib/mise-en-page';
 
 // Les langues de l'application restent à valider avec le client (cahier des charges).
 const LANGUES = [
@@ -13,7 +14,7 @@ const LANGUES = [
 
 export default function LangueScreen() {
   return (
-    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={[styles.contenu, pageLecture]}>
       <View style={styles.carte}>
         {LANGUES.map((l) => (
           <OptionRow key={l.id} titre={l.nom} details={l.details} choisi={l.id === 'fr'} desactive={!l.dispo} />

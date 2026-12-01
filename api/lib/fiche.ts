@@ -2,7 +2,7 @@
  * Fiche de présentation d'un site : titre, description, image, e-mail et
  * téléphone, lus sur sa page d'accueil publique (balises meta, liens mailto:/tel:).
  */
-import { decoderEntites } from './adapters.js';
+import { decoderEntites, urlSure } from './adapters.js';
 
 export type Fiche = {
   titre: string | null;
@@ -89,7 +89,9 @@ function nettoyerTitre(brut: string): string {
 /** Premier paragraphe qui ressemble à une vraie phrase de présentation. */
 function premierParagraphe(html: string): string | null {
   for (const m of html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
-    const texte = decoderEntites(m[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    const texte = decoderEntites(m[1].replace(/<[^>]+>/g, ' '))
+      .replace(/\s+/g, ' ')
+      .trim();
     if (texte.length >= 60 && texte.length <= 400 && !/cookie|copyright|©/i.test(texte)) return texte;
   }
   return null;
@@ -104,6 +106,15 @@ function logo(html: string): string | null {
   );
 }
 
+// Contacts lus sur un site tiers : format strict avant d'en faire des liens mailto: / tel:.
+function emailValide(email: string | null): string | null {
+  return email && /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}$/.test(email) ? email : null;
+}
+
+function telephoneValide(telephone: string | null): string | null {
+  return telephone && /^[+\d][\d\s().-]{5,24}$/.test(telephone.trim()) ? telephone.trim() : null;
+}
+
 export function lireFiche(html: string, base: string): Fiche {
   const titre = meta(html, 'og:site_name', 'og:title') ?? html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? null;
   const partage = meta(html, 'og:image', 'twitter:image');
@@ -112,9 +123,9 @@ export function lireFiche(html: string, base: string): Fiche {
   return {
     titre: titre ? nettoyerTitre(titre) : null,
     description: meta(html, 'og:description', 'description', 'twitter:description') ?? premierParagraphe(html),
-    image: image ? absolu(decoderEntites(image), base) : null,
-    email: trouverEmail(html),
-    telephone: trouverTelephone(html),
+    image: image ? urlSure(absolu(decoderEntites(image), base)) : null,
+    email: emailValide(trouverEmail(html)),
+    telephone: telephoneValide(trouverTelephone(html)),
   };
 }
 

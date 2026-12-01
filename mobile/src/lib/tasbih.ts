@@ -42,11 +42,51 @@ type Etat = {
 export const CIBLES = [33, 99, 100];
 
 const DE_BASE: Tasbih[] = [
-  { id: 'subhanallah', nom: 'Subhanallah', texte: 'سُبْحَانَ ٱللَّهِ', sens: 'Gloire à Allah', cible: 33, vibration: true, perso: false },
-  { id: 'alhamdulillah', nom: 'Alhamdulillah', texte: 'ٱلْحَمْدُ لِلَّهِ', sens: 'Louange à Allah', cible: 33, vibration: true, perso: false },
-  { id: 'allahuakbar', nom: 'Allahu Akbar', texte: 'ٱللَّهُ أَكْبَرُ', sens: 'Allah est le plus grand', cible: 33, vibration: true, perso: false },
-  { id: 'lailahaillallah', nom: 'La ilaha illa Allah', texte: 'لَا إِلَٰهَ إِلَّا ٱللَّهُ', sens: 'Il n’y a de divinité qu’Allah', cible: 100, vibration: true, perso: false },
-  { id: 'astaghfirullah', nom: 'Astaghfirullah', texte: 'أَسْتَغْفِرُ ٱللَّهَ', sens: 'Je demande pardon à Allah', cible: 100, vibration: true, perso: false },
+  {
+    id: 'subhanallah',
+    nom: 'Subhanallah',
+    texte: 'سُبْحَانَ ٱللَّهِ',
+    sens: 'Gloire à Allah',
+    cible: 33,
+    vibration: true,
+    perso: false,
+  },
+  {
+    id: 'alhamdulillah',
+    nom: 'Alhamdulillah',
+    texte: 'ٱلْحَمْدُ لِلَّهِ',
+    sens: 'Louange à Allah',
+    cible: 33,
+    vibration: true,
+    perso: false,
+  },
+  {
+    id: 'allahuakbar',
+    nom: 'Allahu Akbar',
+    texte: 'ٱللَّهُ أَكْبَرُ',
+    sens: 'Allah est le plus grand',
+    cible: 33,
+    vibration: true,
+    perso: false,
+  },
+  {
+    id: 'lailahaillallah',
+    nom: 'La ilaha illa Allah',
+    texte: 'لَا إِلَٰهَ إِلَّا ٱللَّهُ',
+    sens: 'Il n’y a de divinité qu’Allah',
+    cible: 100,
+    vibration: true,
+    perso: false,
+  },
+  {
+    id: 'astaghfirullah',
+    nom: 'Astaghfirullah',
+    texte: 'أَسْتَغْفِرُ ٱللَّهَ',
+    sens: 'Je demande pardon à Allah',
+    cible: 100,
+    vibration: true,
+    perso: false,
+  },
 ];
 
 const SEANCE_VIDE = { compteur: 0, serie: 1, totalSeance: 0, debut: null };

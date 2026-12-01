@@ -1,6 +1,6 @@
 import { useWindowDimensions } from 'react-native';
 
-import { Spacing } from '@/constants/theme';
+import { LargeurMax, Spacing } from '@/constants/theme';
 
 /** Paliers de largeur (en points), à la manière des tailles « compact / regular » d'iOS. */
 export const PALIERS = { moyen: 700, large: 1100 } as const;
@@ -30,3 +30,12 @@ export function useMiseEnPage() {
 
 /** Style des pages de texte et de formulaires : toute la largeur sur téléphone, centrée sur tablette. */
 export const pageLecture = { width: '100%', maxWidth: LARGEUR_LECTURE, alignSelf: 'center' } as const;
+
+/**
+ * Recherche, filtres et onglets en haut des listes : toute la largeur sur téléphone, colonne
+ * centrée sur tablette et en paysage (au-dessus de la grille, jamais collée à gauche).
+ */
+export const blocControles = { width: '100%', maxWidth: LargeurMax, alignSelf: 'center' } as const;
+
+/** Rangée de pastilles défilante : centrée si elle tient à l'écran, défilante sinon. */
+export const rangeeCentree = { flexGrow: 1, justifyContent: 'center' } as const;

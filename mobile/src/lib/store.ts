@@ -39,7 +39,11 @@ export function creerStore<T>(cle: string, defaut: T, fusion: (defaut: T, lu: T)
       AsyncStorage.setItem(cle, JSON.stringify(courant)).catch(() => {});
     },
     useValeur(): T {
-      return useSyncExternalStore(sAbonner, () => courant, () => courant);
+      return useSyncExternalStore(
+        sAbonner,
+        () => courant,
+        () => courant,
+      );
     },
   };
 }

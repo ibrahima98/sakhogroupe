@@ -19,6 +19,7 @@ import {
   useMaintenant,
 } from '@/lib/prayer';
 import { modifierPreferences, usePreferences } from '@/lib/preferences';
+import { PALIERS, pageLecture, useMiseEnPage } from '@/lib/mise-en-page';
 import { autoriserRappels, rappelsDisponibles } from '@/lib/rappels';
 
 const ICONES: Record<NomPriere, ComponentProps<typeof Ionicons>['name']> = {
@@ -37,7 +38,15 @@ export default function PrieresScreen() {
   // Prière mise en évidence : la prochaine du jour (après Isha, Fajr du lendemain).
   const enEvidence = prochaine.nom;
   const methode = METHODES.find((m) => m.id === methodePriere);
-  const date = maintenant.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const date = maintenant.toLocaleDateString('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
+  const { marge, largeur } = useMiseEnPage();
+  const deuxColonnes = largeur >= PALIERS.large;
 
   const basculer = async (nom: NomPriere, actif: boolean) => {
     // L'autorisation est demandée au premier rappel activé.
@@ -48,78 +57,88 @@ export default function PrieresScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <Rosace />
-      <ScrollView contentContainerStyle={styles.contenu}>
+      <ScrollView contentContainerStyle={[styles.contenu, { paddingHorizontal: marge }, !deuxColonnes && pageLecture]}>
         <View style={styles.entete}>
           <Text style={styles.titrePage}>Heures de prière</Text>
-          <Pressable onPress={() => router.push('/reglages/notifications')} hitSlop={10} accessibilityLabel="Notifications">
+          <Pressable
+            onPress={() => router.push('/reglages/notifications')}
+            hitSlop={10}
+            accessibilityLabel="Notifications">
             <Icone nom="notifications" taille={22} />
           </Pressable>
         </View>
 
-        <View style={styles.carte}>
-          <ChoixLieu />
-          <Text style={styles.titreCarte}>Heures de prière</Text>
-          <Text style={styles.date}>{date}</Text>
-          <View style={styles.cases}>
-            {prieresDuJour.map(({ nom, heure }) => {
-              const actif = nom === enEvidence;
-              return (
-                <View key={nom} style={[styles.case, actif && styles.caseActive]}>
-                  <Text style={[styles.caseHeure, actif && { color: Colors.gold }]}>{formatHeure(heure)}</Text>
-                  <Ionicons name={ICONES[nom]} size={16} color={actif ? Colors.gold : Colors.emerald} />
-                  <Text style={[styles.caseNom, actif && { color: Colors.gold }]}>{nom}</Text>
-                </View>
-              );
-            })}
-          </View>
-        </View>
-
-        <View style={styles.prochaine}>
-          <Text style={styles.prochaineLabel}>Prochaine prière · {prochaine.nom}</Text>
-          <Text style={styles.prochaineHeure}>{formatHeure(prochaine.heure)}</Text>
-          <Text style={styles.prochaineLabel}>
-            Temps restant {formatDuree(prochaine.heure.getTime() - maintenant.getTime())}
-          </Text>
-        </View>
-
-        <View style={{ gap: Spacing.two }}>
-          {prieresDuJour.map(({ nom, heure }) => {
-            const actif = nom === enEvidence;
-            return (
-              <View key={nom} style={[styles.ligne, actif && styles.ligneActive]}>
-                <Text style={styles.arabe}>{NOMS_ARABES[nom]}</Text>
-                <Text style={styles.ligneNom}>{nom}</Text>
-                <Text style={styles.ligneHeure}>{formatHeure(heure)}</Text>
-                {rappelsDisponibles && (
-                  <Switch
-                    value={rappels[nom]}
-                    onValueChange={(v) => basculer(nom, v)}
-                    // Référence : jaune, brun foncé sur la ligne jaune, vert-gris quand le rappel est coupé.
-                    trackColor={{ true: actif ? Colors.onYellow : Colors.yellow, false: '#4E6B60' }}
-                    thumbColor={Colors.card}
-                    accessibilityLabel={`Rappel ${nom}`}
-                  />
-                )}
+        {/* Grand écran en paysage : carte et prochaine prière à gauche, liste à droite. */}
+        <View style={deuxColonnes ? styles.deuxColonnes : styles.uneColonne}>
+          <View style={[styles.colonne, deuxColonnes && styles.colonneGauche]}>
+            <View style={styles.carte}>
+              <ChoixLieu />
+              <Text style={styles.titreCarte}>Heures de prière</Text>
+              <Text style={styles.date}>{date}</Text>
+              <View style={styles.cases}>
+                {prieresDuJour.map(({ nom, heure }) => {
+                  const actif = nom === enEvidence;
+                  return (
+                    <View key={nom} style={[styles.case, actif && styles.caseActive]}>
+                      <Text style={[styles.caseHeure, actif && { color: Colors.gold }]}>{formatHeure(heure)}</Text>
+                      <Ionicons name={ICONES[nom]} size={16} color={actif ? Colors.gold : Colors.emerald} />
+                      <Text style={[styles.caseNom, actif && { color: Colors.gold }]}>{nom}</Text>
+                    </View>
+                  );
+                })}
               </View>
-            );
-          })}
-        </View>
-        {!rappelsDisponibles && (
-          <Text style={styles.note}>Les rappels de prière sont disponibles dans l’application Android et iOS.</Text>
-        )}
+            </View>
 
-        <Pressable style={styles.methode} onPress={() => router.push('/reglages/methode-priere')}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.methodeTitre}>Méthode de calcul</Text>
-            <Text style={styles.methodeSous}>Choisie par l’utilisateur</Text>
+            <View style={styles.prochaine}>
+              <Text style={styles.prochaineLabel}>Prochaine prière · {prochaine.nom}</Text>
+              <Text style={styles.prochaineHeure}>{formatHeure(prochaine.heure)}</Text>
+              <Text style={styles.prochaineLabel}>
+                Temps restant {formatDuree(prochaine.heure.getTime() - maintenant.getTime())}
+              </Text>
+            </View>
           </View>
-          <View style={styles.methodeChoix}>
-            <Text style={styles.methodeChoixTexte} numberOfLines={1}>
-              {methode?.nom}
-            </Text>
-            <Ionicons name="chevron-down" size={14} color={Colors.emerald} />
+
+          <View style={[styles.colonne, deuxColonnes && styles.colonneDroite]}>
+            <View style={{ gap: Spacing.two }}>
+              {prieresDuJour.map(({ nom, heure }) => {
+                const actif = nom === enEvidence;
+                return (
+                  <View key={nom} style={[styles.ligne, actif && styles.ligneActive]}>
+                    <Text style={styles.arabe}>{NOMS_ARABES[nom]}</Text>
+                    <Text style={styles.ligneNom}>{nom}</Text>
+                    <Text style={styles.ligneHeure}>{formatHeure(heure)}</Text>
+                    {rappelsDisponibles && (
+                      <Switch
+                        value={rappels[nom]}
+                        onValueChange={(v) => basculer(nom, v)}
+                        // Référence : jaune, brun foncé sur la ligne jaune, vert-gris quand le rappel est coupé.
+                        trackColor={{ true: actif ? Colors.onYellow : Colors.yellow, false: '#4E6B60' }}
+                        thumbColor={Colors.card}
+                        accessibilityLabel={`Rappel ${nom}`}
+                      />
+                    )}
+                  </View>
+                );
+              })}
+            </View>
+            {!rappelsDisponibles && (
+              <Text style={styles.note}>Les rappels de prière sont disponibles dans l’application Android et iOS.</Text>
+            )}
+
+            <Pressable style={styles.methode} onPress={() => router.push('/reglages/methode-priere')}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.methodeTitre}>Méthode de calcul</Text>
+                <Text style={styles.methodeSous}>Choisie par l’utilisateur</Text>
+              </View>
+              <View style={styles.methodeChoix}>
+                <Text style={styles.methodeChoixTexte} numberOfLines={1}>
+                  {methode?.nom}
+                </Text>
+                <Ionicons name="chevron-down" size={14} color={Colors.emerald} />
+              </View>
+            </Pressable>
           </View>
-        </Pressable>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -127,7 +146,12 @@ export default function PrieresScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.background, overflow: 'hidden' },
-  contenu: { paddingHorizontal: Spacing.three + 6, paddingTop: Spacing.three, gap: Spacing.three, paddingBottom: Spacing.five },
+  contenu: { paddingTop: Spacing.three, gap: Spacing.three, paddingBottom: Spacing.five },
+  uneColonne: { gap: Spacing.three },
+  deuxColonnes: { flexDirection: 'row', gap: Spacing.five, alignItems: 'flex-start' },
+  colonne: { gap: Spacing.three },
+  colonneGauche: { flex: 5 },
+  colonneDroite: { flex: 6 },
   entete: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   titrePage: { fontFamily: Fonts.bold, fontSize: 24, color: Colors.emerald },
 

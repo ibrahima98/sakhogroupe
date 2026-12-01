@@ -2,6 +2,7 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { formatMinuteur, jourCle, useTasbih } from '@/lib/tasbih';
+import { pageLecture } from '@/lib/mise-en-page';
 
 const NB_JOURS = 7;
 
@@ -39,7 +40,7 @@ export default function HistoriqueScreen() {
     <FlatList
       contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: Colors.background }}
-      contentContainerStyle={styles.contenu}
+      contentContainerStyle={[styles.contenu, pageLecture]}
       data={historique}
       keyExtractor={(s) => s.id}
       ListHeaderComponent={
@@ -76,7 +77,13 @@ const styles = StyleSheet.create({
   colonne: { flex: 1, alignItems: 'center', gap: Spacing.one },
   valeur: { fontFamily: Fonts.medium, fontSize: 10, color: Colors.textSecondary },
   piste: { flex: 1, width: '100%', maxWidth: 24, justifyContent: 'flex-end' },
-  barre: { width: '100%', backgroundColor: Colors.yellow, borderTopLeftRadius: 4, borderTopRightRadius: 4, minHeight: 2 },
+  barre: {
+    width: '100%',
+    backgroundColor: Colors.yellow,
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+    minHeight: 2,
+  },
   jour: { fontFamily: Fonts.regular, fontSize: 11, color: Colors.textSecondary, textTransform: 'capitalize' },
   seance: {
     flexDirection: 'row',

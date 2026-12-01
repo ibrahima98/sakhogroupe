@@ -10,3 +10,11 @@ node_modules/
 .claude/
 expo-qr.png
 .DS_Store
+
+# Maquettes, dossiers et vidéos de démo (hors code)
+/Documents_Sakho*
+/SAKHO_GROUP_Dossier_complet_beige*
+/SAKHO_GROUP_UI_UX_Maquettes_beige (1).pptx
+/SAKHO_tous_les_ecrans*.svg
+/captures_tmp/
+/exports/

@@ -8,7 +8,8 @@ export type Invocation = {
 export const INVOCATIONS: Invocation[] = [
   {
     arabe: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
-    francais: 'Seigneur, accorde-nous belle part ici-bas et belle part dans l’au-delà, et protège-nous du châtiment du Feu.',
+    francais:
+      'Seigneur, accorde-nous belle part ici-bas et belle part dans l’au-delà, et protège-nous du châtiment du Feu.',
     source: 'Al-Baqara, 2:201',
   },
   {

@@ -4,6 +4,7 @@ import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { NOMS_ARABES, ORDRE, type NomPriere } from '@/lib/prayer';
 import { modifierPreferences, usePreferences } from '@/lib/preferences';
 import { autoriserRappels, rappelsDisponibles } from '@/lib/rappels';
+import { pageLecture } from '@/lib/mise-en-page';
 
 export default function NotificationsScreen() {
   const { rappels, lieu } = usePreferences();
@@ -14,7 +15,7 @@ export default function NotificationsScreen() {
   };
 
   return (
-    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={[styles.contenu, pageLecture]}>
       <Text style={styles.intro}>
         {rappelsDisponibles
           ? `Un rappel à l’heure de chaque prière activée, calculée pour ${lieu.nom}. Les rappels fonctionnent sans connexion.`

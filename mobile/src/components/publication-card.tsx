@@ -39,7 +39,11 @@ export function PublicationCard({ publication, onPress, style }: Props) {
           !!publication.duree && <Text style={styles.duree}>{publication.duree}</Text>
         ) : (
           <View style={styles.type}>
-            <Ionicons name={publication.rubrique === 'cours' ? 'school-outline' : 'image-outline'} size={13} color={Colors.card} />
+            <Ionicons
+              name={publication.rubrique === 'cours' ? 'school-outline' : 'image-outline'}
+              size={13}
+              color={Colors.card}
+            />
             <Text style={styles.typeTexte}>{publication.rubrique === 'cours' ? 'Cours' : 'Photo'}</Text>
           </View>
         )}
@@ -119,7 +123,12 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   typeTexte: { fontFamily: Fonts.medium, fontSize: 12, color: Colors.card },
-  texte: { paddingHorizontal: Spacing.three, paddingTop: Spacing.three, paddingBottom: Spacing.three, gap: Spacing.three },
+  texte: {
+    paddingHorizontal: Spacing.three,
+    paddingTop: Spacing.three,
+    paddingBottom: Spacing.three,
+    gap: Spacing.three,
+  },
   titre: { fontFamily: Fonts.bold, fontSize: 15, lineHeight: 21, color: Colors.text },
   meta: { flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.two },
   metaTexte: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary, flexShrink: 1 },

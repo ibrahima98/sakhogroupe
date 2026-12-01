@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, type Href } from 'expo-router';
-import { FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icone, type NomIcone } from '@/components/icone';
 import { PublicationCard, PublicationCardSkeleton } from '@/components/publication-card';
 import { Colors, Fonts, Spacing } from '@/constants/theme';
+import { PALIERS, useMiseEnPage } from '@/lib/mise-en-page';
 import type { Publication } from '@/lib/publications';
 
 type Props = {
@@ -21,15 +22,18 @@ const ECART = Spacing.three;
 
 /** Section de l'accueil : quelques cartes en carrousel horizontal, puis « Voir plus ». */
 export function SectionCarrousel({ titre, icon, publications, chargement, voirPlus, onOuvrir }: Props) {
-  const { width } = useWindowDimensions();
+  const { largeur: ecran, marge } = useMiseEnPage();
+  // Cartes visibles : 1 et un bout sur téléphone, 2 et un bout ou 3 et un bout sur tablette ;
+  // la carte suivante dépasse pour inviter à faire défiler.
   // La carte suivante dépasse un peu : on devine qu'on peut faire défiler.
-  const largeur = Math.min(width * 0.78, 340);
+  const visibles = ecran >= PALIERS.large ? 3.3 : ecran >= PALIERS.moyen ? 2.3 : 1.25;
+  const largeur = (ecran - marge - ECART * Math.floor(visibles)) / visibles;
 
   if (!chargement && publications.length === 0) return null;
 
   return (
     <View style={styles.section}>
-      <View style={styles.entete}>
+      <View style={[styles.entete, { paddingHorizontal: marge }]}>
         <View style={styles.titreBloc}>
           <Icone nom={icon} taille={20} couleur={Colors.emerald} />
           <Text style={styles.titre}>{titre}</Text>
@@ -54,7 +58,7 @@ export function SectionCarrousel({ titre, icon, publications, chargement, voirPl
         showsHorizontalScrollIndicator={false}
         snapToInterval={largeur + ECART}
         decelerationRate="fast"
-        contentContainerStyle={styles.liste}
+        contentContainerStyle={{ paddingHorizontal: marge }}
         ItemSeparatorComponent={() => <View style={{ width: ECART }} />}
       />
     </View>
@@ -67,11 +71,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: Spacing.three + 6,
   },
   titreBloc: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   titre: { fontFamily: Fonts.bold, fontSize: 18, color: Colors.emerald },
   voirPlus: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   voirPlusTexte: { fontFamily: Fonts.semibold, fontSize: 13, color: Colors.emerald },
-  liste: { paddingHorizontal: Spacing.three + 6 },
 });

@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Icone, estNomIcone, type NomIcone } from '@/components/icone';
 import { Colors, Fonts, LargeurMax, Radius, Spacing } from '@/constants/theme';
 import { useMaintenant } from '@/lib/prayer';
+import { pageLecture } from '@/lib/mise-en-page';
 import {
   basculerNuit,
   choisirTasbih,
@@ -22,8 +23,20 @@ import {
   useTasbih,
 } from '@/lib/tasbih';
 
-const JOUR = { fond: Colors.background, texte: Colors.text, doux: Colors.textSecondary, carte: Colors.card, sable: Colors.sand };
-const NUIT = { fond: '#012018', texte: Colors.sand, doux: Colors.textSecondary, carte: Colors.emeraldDeep, sable: Colors.emerald };
+const JOUR = {
+  fond: Colors.background,
+  texte: Colors.text,
+  doux: Colors.textSecondary,
+  carte: Colors.card,
+  sable: Colors.sand,
+};
+const NUIT = {
+  fond: '#012018',
+  texte: Colors.sand,
+  doux: Colors.textSecondary,
+  carte: Colors.emeraldDeep,
+  sable: Colors.emerald,
+};
 
 function vibrer(type: 'compte' | 'cible') {
   if (Platform.OS === 'web') return;
@@ -56,8 +69,9 @@ function Action({
 }
 
 export default function TasbihScreen() {
-  // L'écran ne s'éteint pas pendant le dhikr.
-  useKeepAwake();
+  // L'écran ne s'éteint pas pendant le dhikr. Quitter la page avant l'activation
+  // (sortie rapide) ne doit pas lever d'erreur : avertissements de désactivation ignorés.
+  useKeepAwake('tasbih', { suppressDeactivateWarnings: true });
   const etat = useTasbih();
   const tasbih = tasbihActif(etat);
   const c = etat.nuit ? NUIT : JOUR;
@@ -88,7 +102,7 @@ export default function TasbihScreen() {
           headerTintColor: etat.nuit ? Colors.sand : Colors.emerald,
         }}
       />
-      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={[styles.contenu, pageLecture]}>
         <View style={styles.haut}>
           <Pressable style={[styles.mesTasbih, { backgroundColor: c.sable }]} onPress={() => setChoixOuvert(true)}>
             <Text style={[styles.mesTasbihTexte, { color: c.texte }]} numberOfLines={1}>
@@ -138,7 +152,12 @@ export default function TasbihScreen() {
         <View style={[styles.actions, { backgroundColor: c.carte, borderColor: c.sable }]}>
           <Action icon="reinitialiser" label="Réinitialiser" couleur={c.texte} onPress={reinitialiser} />
           <Action icon="telecharger" label="Enregistrer la séance" couleur={c.texte} onPress={enregistrer} />
-          <Action icon="time-outline" label="Historique" couleur={c.texte} onPress={() => router.push('/tasbih/historique')} />
+          <Action
+            icon="time-outline"
+            label="Historique"
+            couleur={c.texte}
+            onPress={() => router.push('/tasbih/historique')}
+          />
           <Action
             icon={etat.nuit ? 'sunny-outline' : 'mode_nuit'}
             label={etat.nuit ? 'Mode jour' : 'Mode nuit'}
@@ -174,7 +193,10 @@ export default function TasbihScreen() {
                 </Pressable>
                 {t.id === tasbih.id && <Ionicons name="checkmark" size={20} color={Colors.emerald} />}
                 {t.perso && (
-                  <Pressable onPress={() => supprimerTasbih(t.id)} hitSlop={8} accessibilityLabel={`Supprimer ${t.nom}`}>
+                  <Pressable
+                    onPress={() => supprimerTasbih(t.id)}
+                    hitSlop={8}
+                    accessibilityLabel={`Supprimer ${t.nom}`}>
                     <Ionicons name="trash-outline" size={20} color={Colors.danger} />
                   </Pressable>
                 )}

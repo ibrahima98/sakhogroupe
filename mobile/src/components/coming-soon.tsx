@@ -3,6 +3,7 @@ import type { ComponentProps, ReactElement } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
+import { pageLecture } from '@/lib/mise-en-page';
 
 type Props = {
   title: string;
@@ -19,7 +20,7 @@ export function ComingSoon({ title, description, icon, entete }: Props) {
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
       style={styles.page}
-      contentContainerStyle={styles.container}>
+      contentContainerStyle={[styles.container, pageLecture]}>
       {entete}
       <View style={styles.panel}>
         <View style={styles.iconCircle}>

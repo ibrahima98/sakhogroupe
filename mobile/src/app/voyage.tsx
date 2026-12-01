@@ -1,20 +1,23 @@
-import * as WebBrowser from 'expo-web-browser';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icone } from '@/components/icone';
 import { ListePublications } from '@/components/liste-publications';
+import { PAR_PAGE, usePageRoute } from '@/components/pagination';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
-import { usePublications } from '@/lib/publications';
+import { usePublicationsPaginees } from '@/lib/publications';
+import { ouvrirLien } from '@/lib/liens';
 
 const AGENCE = 'https://almadinatravel.net';
 
 /** Offres d'Almadina Travel (Omra, Hajj). Le formulaire de demande viendra ensuite. */
 export default function VoyageScreen() {
-  const etat = usePublications({ rubriques: ['voyage'], limite: 20 });
+  const [page, setPage] = usePageRoute();
+  const etat = usePublicationsPaginees({ rubriques: ['voyage'], page, parPage: PAR_PAGE });
 
   return (
     <ListePublications
       etat={etat}
+      pagination={{ page, pages: etat.pages, total: etat.total, libelle: 'offres', onChange: setPage }}
       vide="Aucune offre de voyage pour le moment."
       entete={
         <View style={styles.banniere}>
@@ -22,7 +25,7 @@ export default function VoyageScreen() {
           <Text style={styles.texte}>
             Forfaits avec vols, hébergement, visas, transport entre Médine et La Mecque et accompagnement.
           </Text>
-          <Pressable style={styles.bouton} onPress={() => WebBrowser.openBrowserAsync(AGENCE)}>
+          <Pressable style={styles.bouton} onPress={() => ouvrirLien(AGENCE)}>
             <Icone nom="whatsapp" taille={16} couleur={Colors.onYellow} />
             <Text style={styles.boutonTexte}>Demander des infos</Text>
           </Pressable>

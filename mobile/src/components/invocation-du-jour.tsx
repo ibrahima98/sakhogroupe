@@ -10,7 +10,9 @@ export function InvocationDuJour() {
   const invocation = invocationDuJour();
 
   const partager = () =>
-    Share.share({ message: `${invocation.arabe}\n\n« ${invocation.francais} »\n— ${invocation.source}\n\nSAKHO GROUP` }).catch(() => {});
+    Share.share({
+      message: `${invocation.arabe}\n\n« ${invocation.francais} »\n— ${invocation.source}\n\nSAKHO GROUP`,
+    }).catch(() => {});
 
   return (
     <View style={styles.carte}>
@@ -19,7 +21,11 @@ export function InvocationDuJour() {
           <Ionicons name="sparkles" size={12} color={Colors.onYellow} />
           <Text style={styles.etiquetteTexte}>Invocation du jour</Text>
         </View>
-        <Pressable onPress={partager} hitSlop={10} accessibilityRole="button" accessibilityLabel="Partager l’invocation">
+        <Pressable
+          onPress={partager}
+          hitSlop={10}
+          accessibilityRole="button"
+          accessibilityLabel="Partager l’invocation">
           <Icone nom="partager" taille={20} couleur={Colors.yellow} />
         </Pressable>
       </View>

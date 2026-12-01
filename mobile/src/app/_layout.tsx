@@ -38,7 +38,7 @@ export default function RootLayout() {
   const insets = useSafeAreaInsets();
   const segments = useSegments();
   // Les onglets placent le lecteur réduit au-dessus de leur barre ; la page de lecture a ses propres commandes.
-  const lecteurEnBas = segments[0] !== '(tabs)' && segments[0] !== 'sourate';
+  const lecteurEnBas = segments[0] !== '(tabs)' && segments[0] !== 'sourate' && segments[0] !== 'livre';
   const [loaded, error] = useFonts({
     Poppins_400Regular,
     Poppins_500Medium,
@@ -75,6 +75,7 @@ export default function RootLayout() {
           <Stack.Screen name="tasbih/historique" options={{ title: 'Historique' }} />
           <Stack.Screen name="livres" options={{ title: 'Livres et cours' }} />
           <Stack.Screen name="sourate/[numero]" options={{ title: 'Sourate' }} />
+          <Stack.Screen name="livre/[id]" options={{ title: 'Livre' }} />
           <Stack.Screen name="voyage" options={{ title: 'Voyage' }} />
           <Stack.Screen name="reglages/index" options={{ title: 'Préférences' }} />
           <Stack.Screen name="reglages/langue" options={{ title: 'Langue' }} />

@@ -1,20 +1,21 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
-import * as WebBrowser from 'expo-web-browser';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Logo } from '@/components/logo';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { SITES } from '@/lib/sites';
+import { pageLecture } from '@/lib/mise-en-page';
+import { ouvrirLien } from '@/lib/liens';
 
 export default function AProposScreen() {
   return (
-    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={[styles.contenu, pageLecture]}>
       <View style={styles.entete}>
         <Logo />
         <Text style={styles.texte}>
-          L’application de SAKHO GROUP SARL regroupe les actualités, cours et offres de ses sites, avec le Coran,
-          les heures de prière et le tasbih.
+          L’application de SAKHO GROUP SARL regroupe les actualités, cours et offres de ses sites, avec le Coran, les
+          heures de prière et le tasbih.
         </Text>
       </View>
 
@@ -24,7 +25,7 @@ export default function AProposScreen() {
           <Pressable
             key={s.slug}
             style={({ pressed }) => [styles.ligne, pressed && { backgroundColor: Colors.background }]}
-            onPress={() => WebBrowser.openBrowserAsync(s.url)}
+            onPress={() => ouvrirLien(s.url)}
             accessibilityRole="link">
             <Ionicons name={s.icon} size={22} color={Colors.emerald} />
             <View style={{ flex: 1 }}>

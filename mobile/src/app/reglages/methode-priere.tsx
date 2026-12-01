@@ -4,11 +4,12 @@ import { OptionRow } from '@/components/option-row';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { METHODES } from '@/lib/prayer';
 import { modifierPreferences, usePreferences } from '@/lib/preferences';
+import { pageLecture } from '@/lib/mise-en-page';
 
 export default function MethodePriereScreen() {
   const { methodePriere } = usePreferences();
   return (
-    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenu}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={[styles.contenu, pageLecture]}>
       <Text style={styles.intro}>
         La méthode fixe l’angle du soleil utilisé pour Fajr et Isha. Les horaires de l’accueil se mettent à jour
         aussitôt.
