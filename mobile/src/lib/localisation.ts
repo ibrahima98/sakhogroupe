@@ -1,5 +1,8 @@
 import * as Location from 'expo-location';
+import { useEffect } from 'react';
+import { AppState } from 'react-native';
 
+import { modifierPreferences, preferences } from '@/lib/preferences';
 import type { Lieu } from '@/lib/prayer';
 
 /**
@@ -24,4 +27,48 @@ export async function lieuActuel(): Promise<Lieu> {
     // Pas de nom de ville (hors ligne, web…) : on garde les coordonnées.
   }
   return { nom, latitude, longitude };
+}
+
+// Position relue au plus une fois par demi-heure (retour dans l'app, voyage…).
+const INTERVALLE = 30 * 60_000;
+let derniereMaj = 0;
+let enCours = false;
+
+async function suivrePosition(demander: boolean) {
+  await preferences.charge;
+  const { lieuGps, lieuChoisi } = preferences.get();
+  // Une ville choisie à la main reste en place ; sinon les prières suivent la position.
+  if (lieuChoisi && !lieuGps) return;
+  if (enCours || Date.now() - derniereMaj < INTERVALLE) return;
+  enCours = true;
+  try {
+    const { status, canAskAgain } = await Location.getForegroundPermissionsAsync();
+    // La demande d'autorisation ne se fait que depuis les écrans qui affichent les prières ; un refus n'est jamais
+    // redemandé : Dakar (ou la dernière position) reste affiché.
+    if (status !== 'granted' && (!demander || !canAskAgain)) return;
+    const lieu = await lieuActuel();
+    derniereMaj = Date.now();
+    modifierPreferences({ lieu, lieuGps: true });
+  } catch {
+    // Refus ou position introuvable : le lieu actuel est gardé, le choix reste possible à la main.
+  } finally {
+    enCours = false;
+  }
+}
+
+/**
+ * Au lancement puis à chaque retour dans l'app : les heures de prière suivent la position du
+ * téléphone, sauf si l'utilisateur a choisi une ville.
+ * `demander` (accueil, prières) : la première fois, iOS / Android demandent l'autorisation ;
+ * ailleurs, la position n'est relue que si elle a déjà été autorisée.
+ */
+export function usePositionAutomatique({ demander = false } = {}) {
+  useEffect(() => {
+    suivrePosition(demander);
+    const abonnement = AppState.addEventListener(
+      'change',
+      (etat) => etat === 'active' && suivrePosition(demander),
+    );
+    return () => abonnement.remove();
+  }, [demander]);
 }

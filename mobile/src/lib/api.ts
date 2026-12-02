@@ -71,17 +71,41 @@ export type EtatApi<T> = {
 
 type Params = Record<string, string | number | undefined>;
 
-/** En cas d'échec, renvoie la dernière réponse réussie gardée sur le téléphone. */
-async function chargerAvecCache<T>(cle: string): Promise<EtatApi<T>> {
+// Réponse gardée moins de 15 min : réutilisée telle quelle, sans appel réseau (données mobiles).
+const FRAICHEUR_MS = 15 * 60_000;
+
+type Memoire<T> = { date: number; donnees: T };
+
+async function lireMemoire<T>(cle: string): Promise<Memoire<T> | null> {
+  try {
+    const brut = await AsyncStorage.getItem(`api:${cle}`);
+    if (!brut) return null;
+    const lu = JSON.parse(brut) as Memoire<T> | T;
+    // Ancien format (réponse seule, sans date) : considérée comme périmée.
+    return lu && typeof lu === 'object' && 'date' in lu && 'donnees' in lu ? lu : { date: 0, donnees: lu as T };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Réponse récente gardée sur le téléphone, sinon appel à l'API ; en cas d'échec, renvoie la
+ * dernière réponse réussie. `forcer` (tirer pour actualiser) ignore la réponse récente.
+ */
+async function chargerAvecCache<T>(cle: string, forcer = false): Promise<EtatApi<T>> {
   const { chemin, params } = JSON.parse(cle) as { chemin: string; params: Params };
+  const memoire = await lireMemoire<T>(cle);
+  if (!forcer && memoire && Date.now() - memoire.date < FRAICHEUR_MS) {
+    return { donnees: memoire.donnees, chargement: false, erreur: null, depuisCache: false };
+  }
   try {
     const donnees = await apiGet<T>(chemin, params);
-    AsyncStorage.setItem(`api:${cle}`, JSON.stringify(donnees)).catch(() => {});
+    const aGarder: Memoire<T> = { date: Date.now(), donnees };
+    AsyncStorage.setItem(`api:${cle}`, JSON.stringify(aGarder)).catch(() => {});
     return { donnees, chargement: false, erreur: null, depuisCache: false };
   } catch (e) {
     const erreur = e instanceof Error ? e.message : String(e);
-    const cache = await AsyncStorage.getItem(`api:${cle}`).catch(() => null);
-    return { donnees: cache ? (JSON.parse(cache) as T) : null, chargement: false, erreur, depuisCache: !!cache };
+    return { donnees: memoire?.donnees ?? null, chargement: false, erreur, depuisCache: !!memoire };
   }
 }
 
@@ -102,7 +126,7 @@ export function useApi<T>(chemin: string, params: Params = {}) {
 
   const actualiser = useCallback(async () => {
     setEtat((e) => ({ ...e, chargement: true, erreur: null }));
-    setEtat({ ...(await chargerAvecCache<T>(cle)), cle });
+    setEtat({ ...(await chargerAvecCache<T>(cle, true)), cle });
   }, [cle]);
 
   useEffect(() => {

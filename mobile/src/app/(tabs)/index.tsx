@@ -12,6 +12,7 @@ import { useOuvrirPublication } from '@/components/ouvrir-publication';
 import { Raccourcis } from '@/components/raccourcis';
 import { SectionCarrousel } from '@/components/section-carrousel';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
+import { usePositionAutomatique } from '@/lib/localisation';
 import { useMiseEnPage } from '@/lib/mise-en-page';
 import { formatDuree, formatHeure, prochainePriere, useMaintenant } from '@/lib/prayer';
 import { usePreferences } from '@/lib/preferences';
@@ -77,6 +78,8 @@ function EnTete() {
 }
 
 export default function AccueilScreen() {
+  // L'accueil affiche la prochaine prière : la position est demandée dès le premier lancement.
+  usePositionAutomatique({ demander: true });
   // Un seul appel pour toutes les sections ; chacune n'affiche que quelques cartes.
   const etat = usePublications({ limite: 50 });
   const { publications, chargement, erreur, depuisCache, actualiser } = etat;

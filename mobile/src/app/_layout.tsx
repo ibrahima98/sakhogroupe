@@ -17,6 +17,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EnTetePage } from '@/components/en-tete-page';
 import { MiniLecteur } from '@/components/mini-lecteur';
 import { Colors } from '@/constants/theme';
+import { usePositionAutomatique } from '@/lib/localisation';
 import { useSynchroRappels } from '@/lib/rappels';
 
 SplashScreen.preventAutoHideAsync();
@@ -35,6 +36,7 @@ const theme = {
 
 export default function RootLayout() {
   useSynchroRappels();
+  usePositionAutomatique();
   const insets = useSafeAreaInsets();
   const segments = useSegments();
   // Les onglets placent le lecteur réduit au-dessus de leur barre ; la page de lecture a ses propres commandes.

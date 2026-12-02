@@ -188,9 +188,11 @@ export async function telechargerLivre(livre: Livre): Promise<File> {
   notifier();
   try {
     const tache = File.createDownloadTask(livre.pdf, partiel, {
+      // iOS transmet ces tailles en BigInt (entiers 64 bits) : converties avant tout calcul.
       onProgress: ({ bytesWritten, totalBytes }) => {
-        if (totalBytes > 0) {
-          enCours = { ...enCours, [livre.id]: bytesWritten / totalBytes };
+        const total = Number(totalBytes);
+        if (total > 0) {
+          enCours = { ...enCours, [livre.id]: Math.min(1, Number(bytesWritten) / total) };
           notifier();
         }
       },

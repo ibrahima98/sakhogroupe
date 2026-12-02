@@ -18,6 +18,7 @@ import {
   prochainePriere,
   useMaintenant,
 } from '@/lib/prayer';
+import { usePositionAutomatique } from '@/lib/localisation';
 import { modifierPreferences, usePreferences } from '@/lib/preferences';
 import { PALIERS, pageLecture, useMiseEnPage } from '@/lib/mise-en-page';
 import { autoriserRappels, rappelsDisponibles } from '@/lib/rappels';
@@ -31,6 +32,8 @@ const ICONES: Record<NomPriere, ComponentProps<typeof Ionicons>['name']> = {
 };
 
 export default function PrieresScreen() {
+  // Ouverture directe des prières (lien, notification) : même demande que depuis l'accueil.
+  usePositionAutomatique({ demander: true });
   const maintenant = useMaintenant();
   const { lieu, methodePriere, rappels } = usePreferences();
   const prieresDuJour = horairesDuJour(lieu, maintenant, methodePriere);

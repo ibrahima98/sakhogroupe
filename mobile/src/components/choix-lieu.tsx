@@ -20,7 +20,7 @@ export function ChoixLieu() {
     setRecherche(true);
     setErreur(null);
     try {
-      modifierPreferences({ lieu: await lieuActuel(), lieuGps: true });
+      modifierPreferences({ lieu: await lieuActuel(), lieuGps: true, lieuChoisi: false });
       setOuvert(false);
     } catch (e) {
       setErreur(e instanceof Error ? e.message : 'Position introuvable.');
@@ -60,7 +60,7 @@ export function ChoixLieu() {
                   key={v.nom}
                   style={styles.ville}
                   onPress={() => {
-                    modifierPreferences({ lieu: v, lieuGps: false });
+                    modifierPreferences({ lieu: v, lieuGps: false, lieuChoisi: true });
                     setOuvert(false);
                   }}
                   accessibilityRole="radio"

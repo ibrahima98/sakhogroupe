@@ -68,9 +68,11 @@ export async function telecharger(numero: number) {
   notifier();
   try {
     const tache = File.createDownloadTask(url, partiel, {
+      // iOS transmet ces tailles en BigInt (entiers 64 bits) : converties avant tout calcul.
       onProgress: ({ bytesWritten, totalBytes }) => {
-        if (totalBytes > 0) {
-          enCours = { ...enCours, [numero]: bytesWritten / totalBytes };
+        const total = Number(totalBytes);
+        if (total > 0) {
+          enCours = { ...enCours, [numero]: Math.min(1, Number(bytesWritten) / total) };
           notifier();
         }
       },
