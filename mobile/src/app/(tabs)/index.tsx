@@ -15,7 +15,8 @@ import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { useMiseEnPage } from '@/lib/mise-en-page';
 import { formatDuree, formatHeure, prochainePriere, useMaintenant } from '@/lib/prayer';
 import { usePreferences } from '@/lib/preferences';
-import { usePublications } from '@/lib/publications';
+import { type Publication, usePublications } from '@/lib/publications';
+import { PREFIXE_YOUTUBE, useVideosYoutube, versPublication } from '@/lib/videos';
 
 /** Bloc prière de la maquette : lieu, date, prochaine prière et mosquée sur le fond beige. */
 function PrayerBanner() {
@@ -77,44 +78,53 @@ function EnTete() {
 }
 
 export default function AccueilScreen() {
-  // Un seul appel pour toutes les sections ; chacune n'affiche que quelques cartes.
-  const etat = usePublications({ limite: 50 });
-  const { publications, chargement, erreur, depuisCache, actualiser } = etat;
-  const { ouvrir, visionneuse } = useOuvrirPublication();
+  // Une requête par section (5 cartes chacune) : une rubrique très active (actualités)
+  // ne cache jamais les vidéos, voyages et cours.
+  const videosSites = usePublications({ type: 'video', limite: 5 });
+  const youtube = useVideosYoutube({ limite: 5 });
+  const actualites = usePublications({ rubriques: ['actualite'], type: 'image', limite: 5 });
+  const voyages = usePublications({ rubriques: ['voyage'], limite: 5 });
+  const cours = usePublications({ rubriques: ['cours'], limite: 5 });
+  const etats = [videosSites, youtube, actualites, voyages, cours];
+  const enErreur = etats.find((e) => e.erreur);
+  const chargement = etats.some((e) => e.chargement);
+  const dejaAffiche = etats.some((e) => (e.donnees?.length ?? 0) > 0);
+  const actualiser = () => etats.forEach((e) => e.actualiser());
+  const { ouvrir: ouvrirPublication, visionneuse } = useOuvrirPublication();
+  // Vidéos YouTube des chaînes et vidéos des sites, les plus récentes d'abord.
+  const videos = {
+    chargement: youtube.chargement || videosSites.chargement,
+    publications: [...youtube.videos.map(versPublication), ...videosSites.publications]
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 5),
+  };
+  // Une vidéo YouTube se lit dans l'app (écran Vidéos) ; le reste s'ouvre comme avant.
+  const ouvrir = (p: Publication) => {
+    if (p.id.startsWith(PREFIXE_YOUTUBE)) {
+      const id = p.id.slice(PREFIXE_YOUTUBE.length);
+      const chaine = youtube.videos.find((v) => v.id === id)?.chaine;
+      router.push({ pathname: '/videos', params: { video: id, ...(chaine && { chaine }) } });
+    } else ouvrirPublication(p);
+  };
   const { marge } = useMiseEnPage();
 
   const sections = [
-    {
-      titre: 'Vidéos',
-      icon: 'video' as const,
-      publications: publications.filter((p) => p.type === 'video'),
-      voirPlus: '/publications?filtre=videos' as const,
-    },
+    { titre: 'Vidéos', icon: 'video' as const, etat: videos, voirPlus: '/videos' as const },
     {
       titre: 'Actualités',
       icon: 'article' as const,
-      publications: publications.filter((p) => p.rubrique === 'actualite' && p.type === 'image'),
+      etat: actualites,
       voirPlus: '/publications?filtre=actualites' as const,
     },
-    {
-      titre: 'Voyages',
-      icon: 'voyage' as const,
-      publications: publications.filter((p) => p.rubrique === 'voyage'),
-      voirPlus: '/voyage' as const,
-    },
-    {
-      titre: 'Cours',
-      icon: 'livres' as const,
-      publications: publications.filter((p) => p.rubrique === 'cours'),
-      voirPlus: '/livres?onglet=cours' as const,
-    },
+    { titre: 'Voyages', icon: 'voyage' as const, etat: voyages, voirPlus: '/voyage' as const },
+    { titre: 'Cours', icon: 'livres' as const, etat: cours, voirPlus: '/livres?onglet=cours' as const },
   ];
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView
         contentContainerStyle={styles.contenu}
-        refreshControl={<RefreshControl refreshing={chargement && publications.length > 0} onRefresh={actualiser} />}>
+        refreshControl={<RefreshControl refreshing={chargement && dejaAffiche} onRefresh={actualiser} />}>
         <View style={[styles.haut, { paddingHorizontal: marge }]}>
           <EnTete />
           <PrayerBanner />
@@ -126,11 +136,19 @@ export default function AccueilScreen() {
             <Text style={styles.sectionTitre}>Toutes les fonctionnalités</Text>
             <Raccourcis />
             <InvocationDuJour />
-            {erreur && <BandeauErreur erreur={erreur} depuisCache={depuisCache} onReessayer={actualiser} />}
+            {enErreur?.erreur && (
+              <BandeauErreur erreur={enErreur.erreur} depuisCache={enErreur.depuisCache} onReessayer={actualiser} />
+            )}
           </View>
 
-          {sections.map((section) => (
-            <SectionCarrousel key={section.titre} {...section} chargement={chargement} onOuvrir={ouvrir} />
+          {sections.map(({ etat, ...section }) => (
+            <SectionCarrousel
+              key={section.titre}
+              {...section}
+              publications={etat.publications}
+              chargement={etat.chargement}
+              onOuvrir={ouvrir}
+            />
           ))}
         </FeuilleSable>
       </ScrollView>

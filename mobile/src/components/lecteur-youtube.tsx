@@ -7,6 +7,8 @@ import { ORIGINE_APP } from '@/lib/videos';
 
 type Props = {
   playlist: string;
+  /** Vidéo précise à lire (sinon : la playlist de la chaîne). */
+  video?: string;
   largeur: number;
   hauteur: number;
   onErreur: () => void;
@@ -17,7 +19,7 @@ type Props = {
  * (pas de page tierce) et servie sous l'origine de l'app, transmise à YouTube comme Referer.
  * Rien n'est affiché par-dessus le lecteur (règles YouTube).
  */
-export function LecteurYoutube({ playlist, largeur, hauteur, onErreur }: Props) {
+export function LecteurYoutube({ playlist, video, largeur, hauteur, onErreur }: Props) {
   const [pret, setPret] = useState(false);
   return (
     <View style={{ width: largeur, height: hauteur }}>
@@ -27,10 +29,10 @@ export function LecteurYoutube({ playlist, largeur, hauteur, onErreur }: Props) 
         </View>
       )}
       <YoutubePlayer
-        key={playlist}
+        key={video ?? playlist}
         width={largeur}
         height={hauteur}
-        playList={playlist}
+        {...(video ? { videoId: video } : { playList: playlist })}
         play={false}
         useLocalHTML
         baseUrlOverride={ORIGINE_APP}
