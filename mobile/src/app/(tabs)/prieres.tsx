@@ -32,7 +32,7 @@ const ICONES: Record<NomPriere, ComponentProps<typeof Ionicons>['name']> = {
 };
 
 export default function PrieresScreen() {
-  // Ouverture directe des prières (lien, notification) : même demande que depuis l'accueil.
+  // Présentation passée sans activer la position : demande à la première ouverture des prières.
   usePositionAutomatique({ demander: true });
   const maintenant = useMaintenant();
   const { lieu, methodePriere, rappels } = usePreferences();

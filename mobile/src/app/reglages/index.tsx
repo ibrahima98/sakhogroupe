@@ -8,14 +8,13 @@ import { METHODES } from '@/lib/prayer';
 import { usePreferences } from '@/lib/preferences';
 import { pageLecture } from '@/lib/mise-en-page';
 
-type Ligne = { label: string; detail?: string; icon?: NomIcone; href: Href };
+type Ligne = { label: string; detail?: string; icon: NomIcone; href: Href };
 
-/** Préférences : langue, méthode de calcul des prières et rappels. */
+/** Préférences : méthode de calcul des prières et rappels. */
 export default function PreferencesScreen() {
   const { methodePriere, rappels } = usePreferences();
   const actifs = Object.values(rappels).filter(Boolean).length;
   const lignes: Ligne[] = [
-    { label: 'Langue', detail: 'Français', href: '/reglages/langue' },
     {
       label: 'Méthode de prière',
       detail: METHODES.find((m) => m.id === methodePriere)?.nom,
@@ -39,11 +38,7 @@ export default function PreferencesScreen() {
             onPress={() => router.push(l.href)}
             style={({ pressed }) => [styles.ligne, pressed && { backgroundColor: Colors.background }]}
             accessibilityRole="button">
-            {l.icon ? (
-              <Icone nom={l.icon} taille={22} />
-            ) : (
-              <Ionicons name="language-outline" size={22} color={Colors.emerald} />
-            )}
+            <Icone nom={l.icon} taille={22} />
             <View style={{ flex: 1 }}>
               <Text style={styles.label}>{l.label}</Text>
               {l.detail && <Text style={styles.detail}>{l.detail}</Text>}

@@ -34,6 +34,21 @@ const INTERVALLE = 30 * 60_000;
 let derniereMaj = 0;
 let enCours = false;
 
+/**
+ * Demande explicite (présentation du premier lancement) : autorisation puis position.
+ * Renvoie le lieu trouvé, ou null si l'utilisateur refuse ou si la position est introuvable.
+ */
+export async function activerPosition(): Promise<Lieu | null> {
+  try {
+    const lieu = await lieuActuel();
+    derniereMaj = Date.now();
+    modifierPreferences({ lieu, lieuGps: true, lieuChoisi: false });
+    return lieu;
+  } catch {
+    return null;
+  }
+}
+
 async function suivrePosition(demander: boolean) {
   await preferences.charge;
   const { lieuGps, lieuChoisi } = preferences.get();
@@ -65,10 +80,7 @@ async function suivrePosition(demander: boolean) {
 export function usePositionAutomatique({ demander = false } = {}) {
   useEffect(() => {
     suivrePosition(demander);
-    const abonnement = AppState.addEventListener(
-      'change',
-      (etat) => etat === 'active' && suivrePosition(demander),
-    );
+    const abonnement = AppState.addEventListener('change', (etat) => etat === 'active' && suivrePosition(demander));
     return () => abonnement.remove();
   }, [demander]);
 }

@@ -9,7 +9,11 @@ import path from 'node:path';
 const PORT = Number(process.env.PORT) || 3001;
 // Fichiers de public/ servis à la racine, comme sur Vercel (livres PDF et couvertures).
 const PUBLIC = path.resolve(import.meta.dirname, '../public');
-const TYPES: Record<string, string> = { '.pdf': 'application/pdf', '.webp': 'image/webp' };
+const TYPES: Record<string, string> = {
+  '.pdf': 'application/pdf',
+  '.webp': 'image/webp',
+  '.html': 'text/html; charset=utf-8',
+};
 
 async function fichierPublic(chemin: string) {
   const fichier = path.resolve(PUBLIC, `.${decodeURIComponent(chemin)}`);
@@ -29,7 +33,9 @@ type Module = Partial<Record<'GET' | 'POST' | 'OPTIONS', Handler>>;
 createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
   if (!url.pathname.startsWith('/api/')) {
-    const fichier = req.method === 'GET' ? await fichierPublic(url.pathname) : null;
+    // Adresses sans extension (cleanUrls de Vercel) : /confidentialite → confidentialite.html.
+    const chemin = path.extname(url.pathname) ? url.pathname : `${url.pathname}.html`;
+    const fichier = req.method === 'GET' ? await fichierPublic(chemin) : null;
     if (!fichier) {
       res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
       return;

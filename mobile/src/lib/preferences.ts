@@ -8,6 +8,8 @@ export type Preferences = {
   lieuGps: boolean;
   /** true dès que l'utilisateur a choisi une ville : la position n'est alors plus suivie. */
   lieuChoisi: boolean;
+  /** true une fois la présentation du premier lancement terminée ou passée. */
+  presentationVue: boolean;
   /** Rappel activé pour chaque prière. */
   rappels: Record<NomPriere, boolean>;
 };
@@ -17,6 +19,7 @@ const DEFAUT: Preferences = {
   lieu: DAKAR,
   lieuGps: false,
   lieuChoisi: false,
+  presentationVue: false,
   rappels: { Fajr: true, Dhuhr: true, Asr: true, Maghrib: true, Isha: true },
 };
 

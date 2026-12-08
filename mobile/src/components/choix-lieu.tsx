@@ -11,23 +11,8 @@ import { modifierPreferences, usePreferences } from '@/lib/preferences';
 
 /** Bouton « Dakar, Sénégal ⌄ » qui ouvre le choix : position GPS ou ville. */
 export function ChoixLieu() {
-  const { lieu, lieuGps } = usePreferences();
+  const { lieu } = usePreferences();
   const [ouvert, setOuvert] = useState(false);
-  const [recherche, setRecherche] = useState(false);
-  const [erreur, setErreur] = useState<string | null>(null);
-
-  const utiliserGps = async () => {
-    setRecherche(true);
-    setErreur(null);
-    try {
-      modifierPreferences({ lieu: await lieuActuel(), lieuGps: true, lieuChoisi: false });
-      setOuvert(false);
-    } catch (e) {
-      setErreur(e instanceof Error ? e.message : 'Position introuvable.');
-    } finally {
-      setRecherche(false);
-    }
-  };
 
   return (
     <>
@@ -38,42 +23,70 @@ export function ChoixLieu() {
         </Text>
         <Ionicons name="chevron-down" size={14} color={Colors.emerald} />
       </Pressable>
-
-      <Modal visible={ouvert} transparent animationType="slide" onRequestClose={() => setOuvert(false)}>
-        <Pressable style={styles.voile} onPress={() => setOuvert(false)} accessibilityLabel="Fermer" />
-        <SafeAreaView edges={['bottom']} style={styles.feuille}>
-          <Text style={styles.titre}>Lieu pour le calcul</Text>
-          <Pressable style={styles.gps} onPress={utiliserGps} disabled={recherche}>
-            {recherche ? (
-              <ActivityIndicator color={Colors.emerald} />
-            ) : (
-              <Ionicons name="navigate" size={18} color={Colors.emerald} />
-            )}
-            <Text style={styles.gpsTexte}>Utiliser ma position</Text>
-          </Pressable>
-          {erreur && <Text style={styles.erreur}>{erreur}</Text>}
-          <ScrollView style={{ maxHeight: 360 }}>
-            {VILLES.map((v) => {
-              const choisi = !lieuGps && v.nom === lieu.nom;
-              return (
-                <Pressable
-                  key={v.nom}
-                  style={styles.ville}
-                  onPress={() => {
-                    modifierPreferences({ lieu: v, lieuGps: false, lieuChoisi: true });
-                    setOuvert(false);
-                  }}
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: choisi }}>
-                  <Text style={styles.villeTexte}>{v.nom}</Text>
-                  {choisi && <Ionicons name="checkmark" size={20} color={Colors.emerald} />}
-                </Pressable>
-              );
-            })}
-          </ScrollView>
-        </SafeAreaView>
-      </Modal>
+      <FeuilleLieu visible={ouvert} onFermer={() => setOuvert(false)} />
     </>
+  );
+}
+
+/** Feuille « Lieu pour le calcul » : position GPS ou une ville de la liste (sans autorisation). */
+export function FeuilleLieu({ visible, onFermer }: { visible: boolean; onFermer: () => void }) {
+  const { lieu, lieuGps } = usePreferences();
+  const [recherche, setRecherche] = useState(false);
+  const [erreur, setErreur] = useState<string | null>(null);
+
+  const utiliserGps = async () => {
+    setRecherche(true);
+    setErreur(null);
+    try {
+      modifierPreferences({ lieu: await lieuActuel(), lieuGps: true, lieuChoisi: false });
+      onFermer();
+    } catch (e) {
+      setErreur(e instanceof Error ? e.message : 'Position introuvable.');
+    } finally {
+      setRecherche(false);
+    }
+  };
+
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="slide"
+      onRequestClose={onFermer}
+      supportedOrientations={['portrait', 'landscape']}>
+      <Pressable style={styles.voile} onPress={onFermer} accessibilityLabel="Fermer" />
+      <SafeAreaView edges={['bottom']} style={styles.feuille}>
+        <Text style={styles.titre}>Lieu pour le calcul</Text>
+        <Pressable style={styles.gps} onPress={utiliserGps} disabled={recherche}>
+          {recherche ? (
+            <ActivityIndicator color={Colors.emerald} />
+          ) : (
+            <Ionicons name="navigate" size={18} color={Colors.emerald} />
+          )}
+          <Text style={styles.gpsTexte}>Utiliser ma position</Text>
+        </Pressable>
+        {erreur && <Text style={styles.erreur}>{erreur}</Text>}
+        <ScrollView style={{ maxHeight: 360 }}>
+          {VILLES.map((v) => {
+            const choisi = !lieuGps && v.nom === lieu.nom;
+            return (
+              <Pressable
+                key={v.nom}
+                style={styles.ville}
+                onPress={() => {
+                  modifierPreferences({ lieu: v, lieuGps: false, lieuChoisi: true });
+                  onFermer();
+                }}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: choisi }}>
+                <Text style={styles.villeTexte}>{v.nom}</Text>
+                {choisi && <Ionicons name="checkmark" size={20} color={Colors.emerald} />}
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      </SafeAreaView>
+    </Modal>
   );
 }
 

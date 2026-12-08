@@ -22,11 +22,11 @@ type Item = {
 const ITEMS: Item[] = [
   { label: 'Compteur de tasbih', icon: 'tasbih', href: '/tasbih' },
   { label: 'Livres et cours', icon: 'livres', href: '/livres' },
+  { label: 'Vidéos', icon: 'video', href: '/videos' },
   { label: 'Voyages', icon: 'voyage', href: '/voyage' },
   { label: 'Préférences', icon: 'settings-outline', href: '/reglages' },
   { label: 'Confidentialité', icon: 'shield-checkmark-outline', href: '/reglages/confidentialite' },
   { label: 'À propos', icon: 'information-circle-outline', href: '/reglages/a-propos' },
-  { label: 'Espace administrateur', icon: 'lock-closed-outline', href: '/reglages/admin' },
 ];
 
 function Tuile({ item, largeur }: { item: Item; largeur: number }) {

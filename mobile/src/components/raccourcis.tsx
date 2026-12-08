@@ -27,6 +27,7 @@ const FONCTIONNALITES: Fonctionnalite[] = [
   { label: 'Sites', icon: 'sites', href: '/sites', ...VERT },
   { label: 'Prières', icon: 'heures_priere', href: '/prieres', ...VERT },
   { label: 'Livres', icon: 'livres', href: '/livres', ...VERT },
+  { label: 'Vidéos', icon: 'video', href: '/videos', ...VERT },
   { label: 'Cours', icon: 'video', href: '/livres?onglet=cours', ...VERT },
   { label: 'Rappels', icon: 'notifications', href: '/reglages/notifications', ...VERT },
 ];
