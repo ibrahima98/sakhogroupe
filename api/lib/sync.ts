@@ -5,8 +5,11 @@ import { SITES, type SiteConfig } from './sites.js';
 
 export type Resultat = { site: string; publications: number; erreur?: string };
 
-/** Délai minimal entre deux synchros déclenchées par une lecture. */
-export const FRAICHEUR_MS = 15 * 60_000;
+/**
+ * Délai minimal entre deux synchros déclenchées par une lecture : un nouvel article des
+ * sites arrive en 10 à 15 min, sans garder la base Neon éveillée en permanence.
+ */
+export const FRAICHEUR_MS = 10 * 60_000;
 
 /** Met à jour la fiche du site ; un échec ici n'empêche pas la synchro des publications. */
 async function synchroniserFiche(site: SiteConfig) {

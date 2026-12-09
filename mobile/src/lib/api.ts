@@ -73,6 +73,8 @@ type Params = Record<string, string | number | undefined>;
 
 // Réponse gardée moins de 15 min : réutilisée telle quelle, sans appel réseau (données mobiles).
 const FRAICHEUR_MS = 15 * 60_000;
+// Les publications des sites changent plus souvent : 5 min suffisent à éviter les appels inutiles.
+const FRAICHEUR_PAR_ROUTE: Record<string, number> = { '/api/publications': 5 * 60_000 };
 
 type Memoire<T> = { date: number; donnees: T };
 
@@ -95,7 +97,8 @@ async function lireMemoire<T>(cle: string): Promise<Memoire<T> | null> {
 async function chargerAvecCache<T>(cle: string, forcer = false): Promise<EtatApi<T>> {
   const { chemin, params } = JSON.parse(cle) as { chemin: string; params: Params };
   const memoire = await lireMemoire<T>(cle);
-  if (!forcer && memoire && Date.now() - memoire.date < FRAICHEUR_MS) {
+  const fraicheur = FRAICHEUR_PAR_ROUTE[chemin] ?? FRAICHEUR_MS;
+  if (!forcer && memoire && Date.now() - memoire.date < fraicheur) {
     return { donnees: memoire.donnees, chargement: false, erreur: null, depuisCache: false };
   }
   try {
