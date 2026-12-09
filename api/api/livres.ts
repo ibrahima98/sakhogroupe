@@ -1,5 +1,5 @@
 import { sql } from '../lib/db.js';
-import { erreur, json, options, securise } from '../lib/http.js';
+import { CACHE_PUBLIC, erreur, json, options, securise } from '../lib/http.js';
 import { lirePagination, paginee } from '../lib/pagination.js';
 
 type Ligne = {
@@ -75,7 +75,7 @@ export function GET(request: Request) {
     // Au-delà de la dernière page, la fenêtre ne donne pas le total : l'app revient alors en page 1.
     const total = lignes[0]?.total ?? 0;
     return json(paginee(livres, total, page, parPage), {
-      cache: 'public, s-maxage=300, stale-while-revalidate=3600',
+      cache: CACHE_PUBLIC,
     });
   });
 }

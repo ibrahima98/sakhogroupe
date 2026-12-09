@@ -17,6 +17,14 @@ const SECURITE = {
   'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
 };
 
+/**
+ * Cache des réponses publiques sur le CDN Vercel : 30 min, puis la dernière réponse reste
+ * servie aussitôt (jusqu'à 1 jour) pendant sa mise à jour en arrière-plan. Les contenus ne
+ * changent qu'à la synchro quotidienne ou à l'ajout d'un livre : le serveur et la base ne
+ * sont presque jamais réveillés pendant qu'un utilisateur attend.
+ */
+export const CACHE_PUBLIC = 'public, s-maxage=1800, stale-while-revalidate=86400';
+
 export function json(data: unknown, init: { status?: number; cache?: string } = {}) {
   return new Response(JSON.stringify(data), {
     status: init.status ?? 200,

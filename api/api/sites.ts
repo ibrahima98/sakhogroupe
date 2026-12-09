@@ -1,5 +1,5 @@
 import { sql } from '../lib/db.js';
-import { json, options, securise } from '../lib/http.js';
+import { CACHE_PUBLIC, json, options, securise } from '../lib/http.js';
 import { SITES } from '../lib/sites.js';
 
 /** GET /api/sites : les sites, leur fiche de présentation et l'état de leur dernière synchro. */
@@ -37,7 +37,7 @@ export function GET() {
           disponible: !e?.derniere_erreur,
         };
       }),
-      { cache: 'public, s-maxage=60' },
+      { cache: CACHE_PUBLIC },
     );
   });
 }

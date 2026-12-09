@@ -1,7 +1,7 @@
 import type { Publication, Rubrique } from '../lib/adapters.js';
 import { sql } from '../lib/db.js';
 import { enArrierePlan } from '../lib/arriere-plan.js';
-import { erreur, json, options, securise } from '../lib/http.js';
+import { CACHE_PUBLIC, erreur, json, options, securise } from '../lib/http.js';
 import { lirePagination, paginee } from '../lib/pagination.js';
 import { SITES } from '../lib/sites.js';
 import { synchroniser, synchroPerimee } from '../lib/sync.js';
@@ -53,7 +53,7 @@ export function GET(request: Request) {
     limit ${pagine ? parPage : limite} offset ${pagine ? decalage : 0}
   `;
     const publications = lignes.map(({ total: _, ...p }) => p);
-    const cache = { cache: 'public, s-maxage=60, stale-while-revalidate=300' };
+    const cache = { cache: CACHE_PUBLIC };
     if (!pagine) return json(publications, cache);
     // Au-delà de la dernière page, la fenêtre ne donne pas le total : on n'y renvoie que des pages vides.
     return json(paginee(publications, lignes[0]?.total ?? 0, page, parPage), cache);

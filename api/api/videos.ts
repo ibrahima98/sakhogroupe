@@ -1,4 +1,4 @@
-import { erreur, json, options, securise } from '../lib/http.js';
+import { CACHE_PUBLIC, erreur, json, options, securise } from '../lib/http.js';
 
 // Chaînes YouTube de la communauté (même liste que l'app, src/lib/videos.ts).
 const CHAINES = [
@@ -66,7 +66,7 @@ export function GET(request: Request) {
       return erreur(502, 'Vidéos indisponibles pour le moment.');
     }
     videos.sort((a, b) => b.date.localeCompare(a.date));
-    return json(videos.slice(0, limite), { cache: 'public, s-maxage=1800, stale-while-revalidate=3600' });
+    return json(videos.slice(0, limite), { cache: CACHE_PUBLIC });
   });
 }
 
